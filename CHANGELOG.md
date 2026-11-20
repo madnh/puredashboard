@@ -9,6 +9,18 @@ the API may still change between minor versions.
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-11-21
+
+### Changed
+- **Font stacks are system fonts only.** `--sans` is now
+  `-apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", sans-serif` and `--mono`
+  `ui-monospace, "SF Mono", Menlo, monospace` (`theme/tokens.css`). The built-in fallbacks of
+  `--font-mono` (`json-view.css`) and `--pd-mono` (`md.css`, `color.css`) use the same mono
+  stack. Dropped: "Segoe UI", Roboto, Helvetica, Arial, SFMono-Regular, Consolas,
+  "Liberation Mono". On macOS the first available font is unchanged (`-apple-system` /
+  `ui-monospace`); on other systems text falls back to `system-ui` / `monospace`. Apps that
+  set `--sans` / `--mono` themselves are not affected.
+
 ## [0.5.0] - 2026-10-29
 
 ### Changed — BREAKING
@@ -1010,7 +1022,8 @@ First public release — extracted into a standalone, zero-dependency, no-build 
 - Toasts now use the elevated `--panel` surface (consistent with `menu` / `dialog`), so
   they read as crisp cards instead of relying on a low-contrast background.
 
-[Unreleased]: https://github.com/madnh/puredashboard/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/madnh/puredashboard/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/madnh/puredashboard/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/madnh/puredashboard/compare/v0.4.2...v0.5.0
 [0.4.2]: https://github.com/madnh/puredashboard/compare/v0.4.1...v0.4.2
 [0.4.1]: https://github.com/madnh/puredashboard/compare/v0.4.0...v0.4.1

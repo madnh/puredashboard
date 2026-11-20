@@ -13,7 +13,7 @@ puredashboard-markdown {
   --pd-panel-2:  var(--panel-2,  color-mix(in srgb, CanvasText 5%, Canvas));
   --pd-border:   var(--border,   color-mix(in srgb, CanvasText 16%, Canvas));
   --pd-border-2: var(--border-2, color-mix(in srgb, CanvasText 26%, Canvas));
-  --pd-mono:     var(--mono,     ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace);
+  --pd-mono:     var(--mono,     ui-monospace, "SF Mono", Menlo, monospace);
   line-height: 1.6; word-break: break-word;
 }
 puredashboard-markdown > :first-child { margin-top: 0; }
