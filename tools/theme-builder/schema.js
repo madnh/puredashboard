@@ -76,9 +76,9 @@ export const GROUPS = [
     t("--overline-size", "Size of those labels", { fallback: "var(--font-size-xs)" }),
   ] },
   { title: "Shape", tokens: [
-    t("--radius-sm", "Small corner"),
-    t("--radius", "Corner"),
-    t("--radius-lg", "Large corner"),
+    t("--radius-sm", "Small corner: tags, checkboxes; buttons and fields unless --radius-control is set"),
+    t("--radius", "Corner: cards and dialogs unless --radius-surface / --radius-overlay is set"),
+    t("--radius-lg", "Large corner: no component reads it; for your own CSS"),
     t("--radius-control", "Fields, buttons, toggles", { fallback: "var(--radius-sm)" }),
     t("--radius-surface", "Cards, tables, alerts", { fallback: "var(--radius)" }),
     t("--radius-overlay", "Dialogs, menus, popovers, toasts", { fallback: "var(--radius)" }),

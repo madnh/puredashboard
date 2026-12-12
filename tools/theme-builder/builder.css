@@ -32,14 +32,15 @@ body { background: var(--bg); color: var(--text); font: var(--font-size-md) / va
 .tb-row--changed { border-inline-start-color: var(--accent); }
 .tb-row--fail { background: color-mix(in srgb, var(--red) 8%, transparent); }
 .tb-row__head { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-.tb-row__name { font: 12px var(--mono); }
-.tb-row__hint { color: var(--muted); font-size: var(--font-size-xs); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tb-row__name { font: 12px var(--mono); flex: none; white-space: nowrap; }
+.tb-row__hint { color: var(--muted); font-size: var(--font-size-xs); flex: 1; min-width: 0; }
 .tb-row__ctl { display: flex; align-items: center; gap: 6px; }
 .tb-row__ctl puredashboard-input, .tb-row__ctl puredashboard-select { flex: 1; min-width: 0; }
 .tb-row__ctl puredashboard-input { font-family: var(--mono); }
 .tb-row__swatch { display: inline-grid; justify-items: center; font-size: 10px; color: var(--faint); line-height: 1; gap: 2px; }
 .tb-row__msgs { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: var(--font-size-xs); color: var(--muted); }
 .tb-row__msg--fail { color: var(--red); font-weight: 600; }
+.tb-row__msg--note { color: var(--warning, var(--muted)); }
 
 /* ---- dialogs ---- */
 .tb-code { margin: 0; max-height: 55vh; overflow: auto; padding: 12px; background: var(--panel-2); border: 1px solid var(--border); border-radius: var(--radius-sm); font: 12px / 1.5 var(--mono); white-space: pre; }

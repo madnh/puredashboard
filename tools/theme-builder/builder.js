@@ -146,6 +146,8 @@ class TbPanel extends Reactive {
     const fail = msgs.some((m) => !m.ok);
     const cls = ["tb-row", set && "tb-row--set", isChanged && "tb-row--changed", fail && "tb-row--fail"].filter(Boolean).join(" ");
     const placeholder = this.values.get(t.name) || t.fallback || "";
+    // A knob that falls back to this token and is set in the theme wins over it.
+    const shadows = ALL.filter((k) => k.fallback?.includes(`var(${t.name})`) && mine.has(k.name));
     return html`
       <div class=${cls} data-token=${t.name}>
         <div class="tb-row__head">
@@ -157,18 +159,22 @@ class TbPanel extends Reactive {
           ${set ? html`<puredashboard-button size="sm" variant="text" @click=${() => this.fire("set", t, null)}>Remove</puredashboard-button>` : ""}
         </div>
         <div class="tb-row__ctl">${this.control(t, value, placeholder)}</div>
+        ${shadows.length ? html`<div class="tb-row__msgs">${shadows.map((k) => html`
+          <span class="tb-row__msg--note">${k.name} is set (${mine.get(k.name)}), so ${k.hint.toLowerCase()} ignore this.</span>`)}</div>` : ""}
         ${msgs.length ? html`<div class="tb-row__msgs">${msgs.map((m) => html`
           <span class=${m.ok ? "" : "tb-row__msg--fail"}>${m.fg === t.name ? `on ${m.bg}` : `under ${m.fg}`}: ${m.light.toFixed(2)} · ${m.dark.toFixed(2)} (min ${m.min})</span>`)}</div>` : ""}
       </div>`;
   }
 
   control(t, value, placeholder) {
-    const commit = (e) => this.fire("set", t, e.currentTarget.value.trim() || null);
+    const commit = (e) => { clearTimeout(this._typing); this.fire("set", t, e.currentTarget.value.trim() || null); };
+    // Typing shows in the preview as you go; `change` (Enter, blur) commits at once.
+    const live = (e) => { const el = e.currentTarget; clearTimeout(this._typing); this._typing = setTimeout(() => this.fire("set", t, el.value.trim() || null), 250); };
     if (t.kind === "select") {
       const opts = [{ value: "", label: `— ${t.fallback ? `default (${t.fallback})` : "default"}` }, ...t.options.map((o) => ({ value: o, label: o }))];
       return html`<puredashboard-select size="sm" .options=${opts} .value=${value ?? ""} @change=${commit}></puredashboard-select>`;
     }
-    const text = html`<puredashboard-input size="sm" .value=${value ?? ""} placeholder=${placeholder} @change=${commit}></puredashboard-input>`;
+    const text = html`<puredashboard-input size="sm" .value=${value ?? ""} placeholder=${placeholder} @input=${live} @change=${commit}></puredashboard-input>`;
     if (t.kind !== "color") return text;
     const res = this.colours.get(t.name);
     const hex = (mode) => (res ? rgbToHex(res[mode].slice(0, 3)) : "#000000");
