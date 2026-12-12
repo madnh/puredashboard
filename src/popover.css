@@ -19,7 +19,7 @@ puredashboard-popover { display: contents; }
   --pd-popover-panel-2: var(--panel-2, color-mix(in srgb, CanvasText 5%, Canvas));
   --pd-popover-text:    var(--text,    CanvasText);
   --pd-popover-border:  var(--border,  color-mix(in srgb, CanvasText 16%, Canvas));
-  --pd-popover-radius:  var(--radius,  10px);
+  --pd-popover-radius: var(--radius-overlay, var(--radius, 10px));
   --pd-popover-shadow:  var(--shadow-2, 0 4px 12px rgba(0, 0, 0, .28));
   --pd-popover-padding: var(--sp-3,    12px);
   --pd-popover-gap:     var(--sp-2,    8px);
@@ -32,7 +32,7 @@ puredashboard-popover { display: contents; }
   padding: var(--pd-popover-padding);
   background: var(--pd-popover-panel);
   color: var(--pd-popover-text);
-  border: 1px solid var(--pd-popover-border);
+  border: var(--border-width, 1px) solid var(--pd-popover-border);
   border-radius: var(--pd-popover-radius);
   box-shadow: var(--pd-popover-shadow);
   overflow: auto;

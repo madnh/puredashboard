@@ -14,17 +14,17 @@
   --pd-green:   var(--green,   #16a34a);
   --pd-amber:   var(--amber,   #d97706);
   --pd-red:     var(--red,     #dc2626);
-  --pd-radius:  var(--radius,  10px);
+  --pd-radius: var(--radius-overlay, var(--radius, 10px));
   --puredashboard-toast-pad: 10px 12px;
 
   font: inherit;
   display: flex; align-items: center; gap: 10px;
   padding: var(--puredashboard-toast-pad);
   border-radius: var(--pd-radius);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, .22);
+  box-shadow: var(--shadow-overlay, 0 6px 24px rgba(0, 0, 0, .22));
   background: var(--pd-panel);
   color: var(--pd-text);
-  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  border: var(--border-width, 1px) solid color-mix(in srgb, currentColor 12%, transparent);
   border-left: 4px solid var(--pd-toast-accent, color-mix(in srgb, currentColor 40%, transparent));
 }
 .puredashboard-toast__message { flex: 1; min-width: 0; }

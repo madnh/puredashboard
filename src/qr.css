@@ -20,7 +20,7 @@ puredashboard-qr {
   --pd-panel-2:   var(--panel-2,  color-mix(in srgb, CanvasText 5%, Canvas));
   --pd-border:    var(--border,   color-mix(in srgb, CanvasText 16%, Canvas));
   --pd-danger:    var(--danger,   #dc2626);
-  --pd-radius:    var(--radius-sm, var(--radius, 8px));
+  --pd-radius:    var(--radius-control, var(--radius-sm, 8px));
   --pd-duration:  var(--duration-fast, 120ms);
   --pd-ease:      var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
   --pd-focus-ring: var(--focus-ring, 0 0 0 3px color-mix(in srgb, var(--pd-accent) 40%, transparent));
@@ -46,7 +46,7 @@ puredashboard-qr {
   width: var(--pd-qr-size);
   min-height: calc(var(--pd-qr-size) / 2);
   padding: var(--sp-3, 12px);
-  border: 1px dashed var(--danger-border, color-mix(in srgb, var(--pd-danger) 40%, var(--pd-border)));
+  border: var(--border-width, 1px) dashed var(--danger-border, color-mix(in srgb, var(--pd-danger) 40%, var(--pd-border)));
   border-radius: var(--pd-radius);
   color: var(--pd-danger);
   font-size: var(--font-size-sm, 12px);
@@ -61,7 +61,7 @@ puredashboard-qr {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-1, 4px);
   min-height: var(--control-height-sm, 28px);
   padding: 0 var(--sp-2, 8px);
-  border: 1px solid var(--pd-border);
+  border: var(--border-width, 1px) solid var(--pd-border);
   border-radius: var(--pd-radius);
   background: var(--pd-panel);
   color: var(--pd-text);

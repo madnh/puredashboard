@@ -26,7 +26,7 @@ puredashboard-tabs {
 .puredashboard-tabs__list {
   display: flex;
   gap: var(--pd-tabs-gap);
-  border-bottom: 1px solid var(--pd-border);
+  border-bottom: var(--separator-width, 1px) solid var(--pd-border);
 }
 
 .puredashboard-tabs__tab {

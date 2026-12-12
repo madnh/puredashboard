@@ -38,7 +38,7 @@ puredashboard-nav {
  * the same shape as top-level rows so the active one looks the same at any depth. */
 .puredashboard-nav__list--sub {
   margin-left: var(--pd-nav-indent);
-  border-left: 1px solid var(--pd-border);
+  border-left: var(--separator-width, 1px) solid var(--pd-border);
   /* breathing room so nested rows don't sit flush against the guide line */
   padding-left: var(--sp-2, 8px);
 }
@@ -62,9 +62,10 @@ puredashboard-nav {
   margin: 0;
   padding: 0 var(--sp-3, 12px);
   font: inherit;
-  font-size: var(--font-size-xs, 11px);
+  font-size: var(--overline-size, var(--font-size-xs, 11px));
+  text-transform: var(--overline-transform, none);
   font-weight: var(--weight-medium, 500);
-  letter-spacing: 0.02em;
+  letter-spacing: var(--overline-tracking, 0.02em);
   text-align: left;
   color: var(--pd-muted);
   background: transparent;
@@ -289,7 +290,7 @@ puredashboard-nav[icon-only] .puredashboard-nav__heading {
   min-height: 0;
   padding: 0;
   margin: var(--sp-2, 8px) var(--sp-1, 4px);
-  border-top: 1px solid var(--pd-border);
+  border-top: var(--separator-width, 1px) solid var(--pd-border);
   border-radius: 0;
   pointer-events: none;
 }

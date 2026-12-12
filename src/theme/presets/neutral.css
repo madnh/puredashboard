@@ -1,0 +1,50 @@
+/* PureDashboard preset — neutral (OPTIONAL). Inspired by the shadcn/ui zinc palette.
+ *
+ *   <html data-skin="neutral">  +  theme/tokens.css  +  theme/presets/neutral.css
+ *
+ * Grey surfaces, a near-black / near-white primary, thin borders, quiet shadows.
+ * Tokens only — see src/_theming.md.
+ */
+[data-skin="neutral"] {
+  --bg:       light-dark(#ffffff, #09090b);
+  --panel:    light-dark(#ffffff, #09090b);
+  --panel-2:  light-dark(#f4f4f5, #18181b);
+  --panel-3:  light-dark(#e4e4e7, #27272a);
+  --border:   light-dark(#e4e4e7, #27272a);
+  --border-2: light-dark(#d4d4d8, #3f3f46);
+  --text:     light-dark(#09090b, #fafafa);
+  --muted:    light-dark(#71717a, #a1a1aa);
+  --faint:    light-dark(#a1a1aa, #71717a);
+
+  --accent:        light-dark(#18181b, #fafafa);
+  --accent-hover:  light-dark(#27272a, #e4e4e7);
+  --accent-active: light-dark(#3f3f46, #d4d4d8);
+  --accent-ink:    light-dark(#fafafa, #18181b);
+  --red:   light-dark(#dc2626, #ef4444);
+  --green: light-dark(#16a34a, #22c55e);
+  --amber: light-dark(#d97706, #f59e0b);
+  --danger-ink:  light-dark(#ffffff, #09090b);
+  --success-ink: #09090b;
+  --warning-ink: #09090b;
+  --focus-color: light-dark(rgba(161, 161, 170, 0.6), rgba(113, 113, 122, 0.7));
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-overlay: 10px;
+
+  --shadow-1: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.3));
+  --shadow-2: 0 4px 6px -1px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
+  --shadow-3: 0 10px 15px -3px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5));
+  --shadow-overlay: var(--shadow-3);
+  --control-shadow: 0 1px 2px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2));
+  --button-bg: var(--panel);
+
+  --font-size-md: 14px;
+  --control-height-sm: 32px;
+  --control-height-md: 36px;
+  --control-height-lg: 40px;
+  --overline-transform: none;
+  --overline-tracking: normal;
+  --overline-size: var(--font-size-sm);
+}

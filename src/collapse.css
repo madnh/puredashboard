@@ -18,7 +18,7 @@ puredashboard-collapse {
   --pd-border:   var(--border,  color-mix(in srgb, CanvasText 16%, Canvas));
   --pd-accent:   var(--accent,  #3b82f6);
   --pd-focus-ring: var(--focus-ring, 0 0 0 3px color-mix(in srgb, var(--pd-accent) 40%, transparent));
-  --pd-radius:   var(--radius,  10px);
+  --pd-radius: var(--radius-surface, var(--radius, 10px));
   --pd-duration: var(--duration-fast, 120ms);
   --pd-ease:     var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
   --pd-disabled-opacity: var(--disabled-opacity, 0.55);
@@ -36,7 +36,7 @@ puredashboard-collapse[hidden] { display: none; }
 }
 
 .puredashboard-collapse__item {
-  border: 1px solid var(--pd-border);
+  border: var(--border-width, 1px) solid var(--pd-border);
   border-radius: var(--pd-radius);
   background: var(--pd-panel);
   overflow: hidden;
@@ -94,7 +94,7 @@ puredashboard-collapse[hidden] { display: none; }
 }
 
 .puredashboard-collapse__panel {
-  border-top: 1px solid var(--pd-border);
+  border-top: var(--separator-width, 1px) solid var(--pd-border);
 }
 .puredashboard-collapse__panel[hidden] {
   display: none;

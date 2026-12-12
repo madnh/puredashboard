@@ -1,0 +1,71 @@
+/* PureDashboard preset — windows (OPTIONAL). Inspired by Fluent 2 / Windows 11; not a
+ * Microsoft product.
+ *
+ *   <html data-skin="windows">  +  theme/tokens.css  +  theme/presets/windows.css
+ *
+ * Segoe UI Variable, 4px controls in 8px surfaces, a stronger bottom edge on text fields,
+ * the two-stroke focus ring, a Mica-like translucent sidebar and header, and dark ink on
+ * the light dark-mode accent. Tokens only — see src/_theming.md.
+ */
+[data-skin="windows"] {
+  --sans: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+
+  --bg:       light-dark(#f3f3f3, #202020);
+  --panel:    light-dark(#ffffff, #2b2b2b);
+  --panel-2:  light-dark(#f9f9f9, #323232);
+  --panel-3:  light-dark(#f0f0f0, #3a3a3a);
+  --border:   light-dark(#e5e5e5, #3d3d3d);
+  --border-2: light-dark(#d1d1d1, #4a4a4a);
+  --text:     light-dark(#1b1b1b, #ffffff);
+  --muted:    light-dark(#5d5d5d, #c5c5c5);
+  --faint:    light-dark(#8a8a8a, #9d9d9d);
+
+  --accent:        light-dark(#0067c0, #4cc2ff);
+  --accent-hover:  light-dark(#1975c5, #47b1e8);
+  --accent-active: light-dark(#3183ca, #42a1d2);
+  --accent-ink:    light-dark(#ffffff, #000000);
+  --red:   light-dark(#c42b1c, #ff99a4);
+  --green: light-dark(#0f7b0f, #6ccb5f);
+  --amber: light-dark(#9d5d00, #fce100);
+  --danger-ink:  light-dark(#ffffff, #000000);
+  --success-ink: light-dark(#ffffff, #000000);
+  --warning-ink: light-dark(#ffffff, #000000);
+
+  /* the Fluent focus ring: an inner and an outer stroke, both solid */
+  --ring-width: 2px;
+  --focus-color: light-dark(#000000, #ffffff);
+  --focus-ring: 0 0 0 1px light-dark(#ffffff, #000000), 0 0 0 3px light-dark(#000000, #ffffff);
+
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 8px;
+  --radius-control: 4px;
+  --radius-overlay: 8px;
+
+  --control-bg: light-dark(#ffffff, #2d2d2d);
+  --control-border-bottom: light-dark(#868686, #9a9a9a);
+  --button-bg: light-dark(#fbfbfb, #2d2d2d);
+
+  --shadow-1: 0 1px 2px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.26));
+  --shadow-2: 0 4px 8px light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.28));
+  --shadow-3: 0 8px 16px light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.26));
+  --shadow-overlay: 0 32px 64px light-dark(rgba(0, 0, 0, 0.19), rgba(0, 0, 0, 0.37)),
+                    0 2px 21px light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.37));
+
+  /* Mica: chrome takes the window backdrop, translucent and blurred */
+  --sidebar-bg: color-mix(in srgb, var(--bg) 85%, transparent);
+  --sidebar-backdrop: saturate(150%) blur(30px);
+  --header-bg: color-mix(in srgb, var(--bg) 85%, transparent);
+  --header-backdrop: saturate(150%) blur(30px);
+  --sidebar-hover: light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.06));
+  --sidebar-active: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.08));
+
+  --font-size-md: 14px;
+  --control-height-sm: 24px;
+  --control-height-md: 32px;
+  --control-height-lg: 40px;
+  --control-pad-x: 11px;
+  --overline-transform: none;
+  --overline-tracking: normal;
+  --overline-size: var(--font-size-sm);
+}

@@ -52,10 +52,14 @@ document.body.append(t);
   `<html data-theme="light|dark">`. Override any `--*` token to retheme; a colour that
   differs per mode is ONE declaration, `--panel: light-dark(<light>, <dark>)` — never a
   `prefers-color-scheme` block or a second `[data-theme]` block.
+- **Restyling ("make it look like macOS / GitHub", "purple accent", "flat"): read
+  `_theming.md` first.** A theme is one CSS file of tokens; six presets in
+  `LIB/theme/presets/` (`neutral`, `macos`, `windows`, `github`, `material`, `ant`) are
+  turned on with `<html data-skin="<name>">` and are the examples to start from.
 - Compact density: put `data-density="compact"` on any container.
 - Desktop apps (Tauri/Wails/Electron): opt into the macOS-native look with
-  `<link rel="stylesheet" href="LIB/theme/native.css">` + `<html data-skin="macos">`
-  (vibrancy, hairlines, macOS controls). Pair with `puredashboard-titlebar` for a
+  `<link rel="stylesheet" href="LIB/theme/presets/macos.css">` + `<html data-skin="macos">`
+  (vibrancy, hairlines, macOS controls; `theme/native.css` is the old name, still works). Pair with `puredashboard-titlebar` for a
   frameless window — recipe in `docs/DESKTOP.md`.
 
 ## Which `html` tag? (only relevant if you BUILD views, not just use components)

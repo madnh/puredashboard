@@ -33,12 +33,42 @@ const tokens = strip(readFileSync(join(dir, "tokens.css"), "utf8"));
 ok(/:root\s*\{\s*color-scheme:\s*light dark;?\s*\}/.test(tokens), "tokens.css: :root follows the OS (color-scheme: light dark)");
 ok(/:root\[data-theme="dark"\]\s*\{\s*color-scheme:\s*dark;?\s*\}/.test(tokens), "tokens.css: data-theme=dark forces color-scheme: dark");
 ok(/:root\[data-theme="light"\]\s*\{\s*color-scheme:\s*light;?\s*\}/.test(tokens), "tokens.css: data-theme=light forces color-scheme: light");
+// Reduced motion outranks a theme's [data-skin] / :root durations (found by the agent that
+// wrote a theme from _theming.md alone).
+ok(/prefers-reduced-motion:\s*reduce\)\s*\{\s*:root:root\s*\{/.test(tokens), "tokens.css: the reduced-motion block is :root:root, so a theme cannot override it");
 // The surfaces and text that differ per mode are light-dark() — each declared exactly once.
 for (const t of ["--bg", "--panel", "--panel-2", "--panel-3", "--border", "--border-2", "--text", "--muted", "--faint", "--accent", "--accent-ink", "--red"]) {
   const decls = [...tokens.matchAll(new RegExp(`(?:^|[;{\\s])${t}\\s*:([^;]*);`, "g"))];
   ok(decls.length === 1, `tokens.css: ${t} declared ${decls.length}x (want 1)`);
   ok(decls.length && /light-dark\(/.test(decls[0][1]), `tokens.css: ${t} is not light-dark(): ${decls[0]?.[1]}`);
 }
+
+// Optional knobs (task #5): never declared in tokens.css — an alias declared on :root is
+// resolved there, so a subtree overriding --border would stop reaching the controls — and
+// every use carries a fallback, so an unset knob leaves the component as it was.
+const KNOBS = ["--border-width", "--separator-width", "--radius-control", "--radius-surface",
+  "--radius-overlay", "--control-bg", "--control-border", "--control-border-bottom",
+  "--control-shadow", "--button-bg", "--heading-weight", "--heading-tracking",
+  "--overline-transform", "--overline-tracking", "--overline-size", "--header-bg",
+  "--header-backdrop", "--sidebar-backdrop", "--danger-ink", "--success-ink", "--warning-ink",
+  "--backdrop-color"];
+const srcDir = new URL("../src/", import.meta.url).pathname;
+const allCss = readdirSync(srcDir).filter((f) => f.endsWith(".css")).map((f) => strip(readFileSync(join(srcDir, f), "utf8")))
+  .concat(sheets.map((f) => strip(readFileSync(join(dir, f), "utf8")))).join("\n");
+// The ink colours are literal (no alias), so tokens.css may declare them without the
+// subtree cost — and does, for contrast (see presets.test.mjs).
+const LITERAL_OK = ["--danger-ink", "--success-ink", "--warning-ink"];
+for (const k of KNOBS) {
+  const d = tokens.match(new RegExp(`(?:^|[;{\\s])${k}\\s*:([^;]*);`));
+  if (LITERAL_OK.includes(k)) ok(!d || !/var\(/.test(d[1]), `tokens.css declares ${k} as an alias (${d && d[1]})`);
+  else ok(!d, `tokens.css declares the optional knob ${k}`);
+  const uses = [...allCss.matchAll(new RegExp(`var\\(${k}(\\s*[,)])`, "g"))];
+  ok(uses.length > 0, `${k} is read by no stylesheet`);
+  ok(uses.every((m) => m[1].trim() === ","), `${k} is read without a fallback somewhere`);
+}
+// The documented list in tokens.css names every knob.
+const tokensRaw = readFileSync(join(dir, "tokens.css"), "utf8");
+for (const k of KNOBS) ok(tokensRaw.includes(k), `tokens.css's knob list does not mention ${k}`);
 
 console.log(`tokens.test.mjs: ${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

@@ -24,20 +24,20 @@
   --pd-red:        var(--red,        #dc2626);
 }
 .puredashboard-dialog {
-  --pd-radius:     var(--radius,     12px);
+  --pd-radius: var(--radius-overlay, var(--radius, 12px));
   --puredashboard-dialog-pad:      16px 18px;
   --puredashboard-dialog-gap:      14px;
   --puredashboard-dialog-max-w:    min(92vw, 520px);
   --puredashboard-dialog-drawer-w: min(92vw, 380px);
   --puredashboard-dialog-drawer-h: 45vh;
-  --puredashboard-dialog-backdrop: rgba(0, 0, 0, .5);
+  --puredashboard-dialog-backdrop: var(--backdrop-color, rgba(0, 0, 0, .5));
 
   color-scheme: inherit; font: inherit;
   color: var(--pd-text);
   background: var(--pd-panel);
-  border: 1px solid var(--pd-border);
+  border: var(--border-width, 1px) solid var(--pd-border);
   border-radius: var(--pd-radius);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
+  box-shadow: var(--shadow-overlay, 0 10px 40px rgba(0, 0, 0, .25));
   padding: 0;
   max-width: var(--puredashboard-dialog-max-w);
   max-height: var(--puredashboard-dialog-max-h, 85vh);
@@ -56,9 +56,9 @@
   flex: 0 0 auto;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: var(--puredashboard-dialog-pad);
-  border-bottom: 1px solid var(--pd-border);
+  border-bottom: var(--separator-width, 1px) solid var(--pd-border);
 }
-.puredashboard-dialog__title { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.puredashboard-dialog__title { margin: 0; font-size: 1.05rem; font-weight: var(--heading-weight, 600); }
 .puredashboard-dialog__close { all: unset; cursor: pointer; font-size: 1.4rem; line-height: 1; border-radius: 6px;
   /* square hit/hover box around the × glyph (was a wider-than-tall padded text box) */
   display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; }
@@ -84,30 +84,30 @@
 .puredashboard-dialog__message { margin: 0; }
 .puredashboard-dialog__input {
   font: inherit; color: inherit; background: transparent;
-  padding: 8px 10px; border-radius: 8px; border: 1px solid var(--pd-border);
+  padding: 8px 10px; border-radius: var(--radius-control, var(--radius-sm, 8px)); border: var(--border-width, 1px) solid var(--pd-border);
 }
 
 /* the optional footer slot — always pinned below the scrolling body */
 .puredashboard-dialog__footer {
   flex: 0 0 auto;
   padding: var(--puredashboard-dialog-pad);
-  border-top: 1px solid var(--pd-border);
+  border-top: var(--separator-width, 1px) solid var(--pd-border);
 }
 .puredashboard-dialog__actions { display: flex; justify-content: flex-end; gap: 8px; }
 .puredashboard-dialog__button {
   /* metrics of <puredashboard-button> (height, type, radius), so confirm()/prompt()/alert() match a footer of actions */
   font: inherit; font-size: var(--font-size-md, 13px); font-weight: var(--weight-medium, 500); cursor: pointer;
   box-sizing: border-box; height: var(--control-height-md, 34px); padding: 0 var(--control-pad-x, 14px);
-  border-radius: var(--radius-sm, 8px);
-  border: 1px solid var(--pd-border); background: transparent; color: var(--pd-text);
+  border-radius: var(--radius-control, var(--radius-sm, 8px));
+  border: var(--border-width, 1px) solid var(--pd-border); background: transparent; color: var(--pd-text);
 }
 /* alert / confirm / prompt: a readable minimum width (a one-word alert was ~88px wide) */
 .puredashboard-dialog--alert, .puredashboard-dialog--confirm, .puredashboard-dialog--prompt { min-width: min(320px, calc(100vw - 32px)); }
 .puredashboard-dialog__button:hover:not(.puredashboard-dialog__button--primary):not(.puredashboard-dialog__button--danger) { background: var(--pd-panel-2); }
 .puredashboard-dialog__button--primary { background: var(--pd-accent); color: var(--pd-accent-ink); border-color: transparent; }
-.puredashboard-dialog__button--danger  { background: var(--pd-red);    color: #fff;                 border-color: transparent; }
+.puredashboard-dialog__button--danger  { background: var(--pd-red);    color: var(--danger-ink, #fff);                 border-color: transparent; }
 /* primary / danger keep their fill on hover (a plain :hover repaint made their text unreadable) — just darken it */
-.puredashboard-dialog__button--primary:hover { background: color-mix(in srgb, var(--pd-accent) 88%, #000); }
+.puredashboard-dialog__button--primary:hover { background: var(--accent-hover, color-mix(in srgb, var(--pd-accent) 88%, #000)); }
 .puredashboard-dialog__button--danger:hover  { background: color-mix(in srgb, var(--pd-red) 88%, #000); }
 
 /* drawers: size + slide come from JS inline styles (themed via --puredashboard-dialog-drawer-*);

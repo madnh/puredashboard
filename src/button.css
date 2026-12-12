@@ -27,7 +27,7 @@ puredashboard-button {
   --pd-red:       var(--danger,   var(--red, #dc2626));
   --pd-success:   var(--success,  #16a34a);
   --pd-warning:   var(--warning,  #d97706);
-  --pd-radius:    var(--radius-sm, var(--radius, 8px));
+  --pd-radius:    var(--radius-control, var(--radius-sm, 8px));
   --pd-focus-ring: var(--focus-ring, 0 0 0 3px color-mix(in srgb, var(--pd-accent) 40%, transparent));
   --pd-weight:    var(--weight-medium, 500);
   --pd-duration:  var(--duration-fast, 120ms);
@@ -57,8 +57,9 @@ puredashboard-button.puredashboard-button--block { display: flex; width: 100%; }
   font-weight: var(--pd-weight);
   line-height: var(--line-normal, 1.5);
   color: var(--pd-text);
-  background: var(--pd-panel-2);
-  border: 1px solid var(--pd-border);
+  background: var(--button-bg, var(--pd-panel-2));
+  border: var(--border-width, 1px) solid var(--control-border, var(--pd-border));
+  box-shadow: var(--control-shadow, none);
   border-radius: var(--pd-radius);
   text-decoration: none;
   cursor: pointer;
@@ -94,6 +95,7 @@ puredashboard-button.puredashboard-button--block { display: flex; width: 100%; }
 .puredashboard-button__el--text {
   background: transparent;
   border-color: transparent;
+  box-shadow: none;   /* no --control-shadow on a borderless button; :focus-visible still wins */
 }
 .puredashboard-button__el--text:hover { background: var(--pd-panel-3); }
 
@@ -101,6 +103,7 @@ puredashboard-button.puredashboard-button--block { display: flex; width: 100%; }
 .puredashboard-button__el--link {
   background: transparent;
   border-color: transparent;
+  box-shadow: none;   /* no --control-shadow on a borderless button; :focus-visible still wins */
   color: var(--pd-accent);
   padding-left: 0;
   padding-right: 0;
@@ -111,16 +114,16 @@ puredashboard-button.puredashboard-button--block { display: flex; width: 100%; }
  * variant through the shared --pd-status var. `--danger` is kept as the legacy
  * class (== status="danger") so existing markup/selectors keep working. */
 .puredashboard-button__el--danger,
-.puredashboard-button__el--status-danger  { --pd-status: var(--pd-red); }
-.puredashboard-button__el--status-success { --pd-status: var(--pd-success); }
-.puredashboard-button__el--status-warning { --pd-status: var(--pd-warning); }
+.puredashboard-button__el--status-danger  { --pd-status: var(--pd-red);     --pd-status-ink: var(--danger-ink, var(--pd-accent-ink)); }
+.puredashboard-button__el--status-success { --pd-status: var(--pd-success); --pd-status-ink: var(--success-ink, var(--pd-accent-ink)); }
+.puredashboard-button__el--status-warning { --pd-status: var(--pd-warning); --pd-status-ink: var(--warning-ink, var(--pd-accent-ink)); }
 
 /* outlined/default status: coloured text + tinted border + tinted hover */
 .puredashboard-button__el--status { color: var(--pd-status); border-color: color-mix(in srgb, var(--pd-status) 40%, var(--pd-border)); }
 .puredashboard-button__el--status:hover { background: color-mix(in srgb, var(--pd-status) 14%, transparent); }
 /* solid status (primary + status): ink on the status fill */
 .puredashboard-button__el--primary.puredashboard-button__el--status {
-  color: var(--pd-accent-ink);
+  color: var(--pd-status-ink, var(--pd-accent-ink));
   background: var(--pd-status);
   border-color: var(--pd-status);
 }

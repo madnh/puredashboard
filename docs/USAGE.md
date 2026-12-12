@@ -266,6 +266,20 @@ The theme **follows the OS** (light or dark) and can be **forced** regardless of
 <html data-theme="light"> … </html>   <!-- or data-theme="dark" -->
 ```
 
+**Presets.** Six ready-made looks ship in `theme/presets/` — `neutral` (shadcn/ui zinc),
+`macos`, `windows` (Fluent 2), `github` (Primer), `material` (Material 3), `ant`
+(Ant Design 5). Link one after the tokens and name it on `<html>`:
+
+```html
+<html data-skin="github">
+<link rel="stylesheet" href="LIB/theme/tokens.css">
+<link rel="stylesheet" href="LIB/theme/presets/github.css">
+```
+
+Each preset is only tokens, so it is also the template for your own theme. The token
+contract, the optional knobs and the contrast rules are in `src/_theming.md` (written for
+AI agents, readable by people).
+
 The shell expects a small, documented markup shape (`header > .brand/.tabs/.health`,
 `main > .page > .card`) — see the comment at the top of `theme/shell.css`.
 

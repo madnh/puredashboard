@@ -84,6 +84,11 @@
   --accent-hover:  light-dark(#1d4ed8, var(--pd-ref-accent-400));
   --accent-active: light-dark(#1e40af, var(--pd-ref-accent-600));
   --accent-ink:    light-dark(#ffffff, #07101f);     /* readable text on an --accent fill */
+  /* text on the status fills (solid status buttons, badges, the danger dialog button). White
+   * on the light-mode green / amber was 2.6:1 / 2.5:1 and on the dark-mode red 3.3:1. */
+  --danger-ink:  light-dark(#ffffff, #07101f);
+  --success-ink: #07101f;
+  --warning-ink: #07101f;
   --green: var(--pd-ref-green-500);
   --amber: var(--pd-ref-amber-500);
   --red:   light-dark(#dc2626, var(--pd-ref-red-500));
@@ -180,6 +185,41 @@
   --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
 }
 
+/* ═══ Optional knobs — NOT declared here, read with a fallback ════════════════
+ * Each is unset by default; a component reads var(--knob, <what it did before>), so
+ * nothing changes until a theme sets one. They stay undeclared on purpose: an alias such
+ * as `--control-border: var(--border)` declared on :root would be resolved THERE, and a
+ * subtree that overrides --border (a card, [data-density="compact"]) would stop reaching
+ * the controls inside it. Set them on :root or a [data-skin] like any token.
+ *
+ *   Lines        --border-width        1px     outline of controls and surfaces
+ *                --separator-width     1px     one-side rules: header, sider, table rows,
+ *                                              card/dialog/list head + foot, tabs, divider
+ *   Corners      --radius-control      var(--radius-sm)  input, select, button, toggle, …
+ *                --radius-surface      var(--radius)     card, table, list, alert, …
+ *                --radius-overlay      var(--radius)     dialog, popover, menu, toast, …
+ *   Controls     --control-bg          var(--panel)      text fields (input, select, …)
+ *                --control-border      var(--border)     fields + buttons
+ *                --control-border-bottom  var(--control-border)  a stronger bottom edge
+ *                --control-shadow      none              fields + default/primary buttons
+ *                --button-bg           var(--panel-2)    default button fill
+ *   Type         --heading-weight      600 (bold for h1–h3)  titles of card, dialog, …
+ *                --heading-tracking    -0.01em           h1–h3
+ *                --overline-transform  uppercase in table heads, none in nav/menu labels
+ *                --overline-tracking   .04em table, .02em nav/menu
+ *                --overline-size       --font-size-xs (menu: --font-size-sm)
+ *   Chrome       --header-bg           var(--panel)      header + titlebar
+ *                --header-backdrop     none              backdrop-filter of header + titlebar
+ *                --sidebar-backdrop    none              backdrop-filter of the sider
+ *   Ink          --backdrop-color      rgba(0,0,0,.5)    behind a modal dialog
+ *                (--danger-ink, --success-ink, --warning-ink ARE declared above: literal
+ *                colours, no alias, so declaring them has no subtree cost)
+ *
+ * A non-`none` --header-backdrop / --sidebar-backdrop makes that element the containing
+ * block of `position: fixed` descendants (as `filter` does). Overlays here use the top
+ * layer and are unaffected; your own fixed elements inside the sider would be.
+ */
+
 /* Compact density — opt in on any subtree with [data-density="compact"]. */
 [data-density="compact"] {
   --control-height-sm: 24px;
@@ -188,9 +228,10 @@
   --control-pad-x: var(--sp-2);
 }
 
-/* Honour the OS "reduce motion" setting everywhere at once. */
+/* Honour the OS "reduce motion" setting everywhere at once. `:root:root` (0,2,0) so a theme
+ * loaded later that sets the durations on :root or [data-skin] (0,1,0) cannot undo it. */
 @media (prefers-reduced-motion: reduce) {
-  :root {
+  :root:root {
     --duration-fast: 0ms;
     --duration-base: 0ms;
     --duration-slow: 0ms;

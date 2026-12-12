@@ -23,7 +23,7 @@ puredashboard-menubar { display: block; }
   display: flex; align-items: center; gap: var(--pd-menubar-gap);
   padding: var(--sp-1, 4px);
   background: var(--pd-menubar-panel); color: var(--pd-menubar-text);
-  border: 1px solid var(--pd-menubar-border);
+  border: var(--border-width, 1px) solid var(--pd-menubar-border);
   border-radius: var(--pd-menubar-radius);
 }
 .puredashboard-menubar__bar--vertical { flex-direction: column; align-items: stretch; width: fit-content; min-width: 160px; }

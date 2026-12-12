@@ -13,7 +13,7 @@ puredashboard-json-view {
   display: block;
   --pd-accent: var(--accent, #3b82f6);
   --pd-focus-ring: var(--focus-ring, 0 0 0 3px color-mix(in srgb, var(--pd-accent) 40%, transparent));
-  --pd-radius: var(--radius, 10px);
+  --pd-radius: var(--radius-surface, var(--radius, 10px));
   --pd-duration: var(--duration-fast, 120ms);
   --pd-ease: var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
   --pd-json-view-indent: var(--sp-4, 16px);
@@ -26,7 +26,7 @@ puredashboard-json-view {
 
   color: var(--pd-json-view-text);
   background: var(--pd-json-view-bg);
-  border: 1px solid var(--pd-json-view-border);
+  border: var(--border-width, 1px) solid var(--pd-json-view-border);
   border-radius: var(--pd-radius);
   padding: var(--pd-json-view-pad);
   overflow: auto;
@@ -109,7 +109,7 @@ puredashboard-json-view[data-mode="one-dark"] {
 .puredashboard-json-view__children {
   margin-left: calc(var(--pd-json-view-indent) / 2);
   padding-left: calc(var(--pd-json-view-indent) / 2);
-  border-left: 1px solid color-mix(in srgb, var(--pd-json-view-border) 70%, transparent);
+  border-left: var(--separator-width, 1px) solid color-mix(in srgb, var(--pd-json-view-border) 70%, transparent);
 }
 
 .puredashboard-json-view__row {

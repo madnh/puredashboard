@@ -50,7 +50,7 @@ nav, KPI cards, alerts, lists, a timeline and progress meters:
 - 💬 **Overlays** (native top layer) — `dialog` / `drawer` / `alert` / `confirm` / `prompt`, anchored `menu()`, `tooltip`, `popover`, `popconfirm`, and `toast` — focus-trapped, Esc/backdrop/light-dismiss.
 - 🔔 **Feedback** — `alert`, `progress` (line + circle), a `meter` gauge (native `<meter>` colour zones), `spinner`, `skeleton`, `result`.
 - 📤 **File upload** — drag-and-drop, image thumbnails, per-file progress, native multipart submit.
-- 🖥️ **Native-style desktop** — a custom `titlebar` for frameless Tauri/Wails/Electron windows and an optional macOS **skin** (`theme/native.css`, vibrancy + hairlines). See [DESKTOP.md](docs/DESKTOP.md).
+- 🖥️ **Native-style desktop** — a custom `titlebar` for frameless Tauri/Wails/Electron windows and an optional macOS **preset** (`theme/presets/macos.css`, vibrancy + hairlines). See [DESKTOP.md](docs/DESKTOP.md).
 - ⚡ **Reactive engine** (`reactive.js`) — a lit-html-style template engine that diffs the DOM **in place**, so `<input>` focus, caret and scroll survive re-renders.
 - 🎨 **Self-contained theming** — one stylesheet per component, themed through a `--pd-*` token chain; looks right with zero config and auto-adapts to light/dark. An **optional [theme](#a-cohesive-look-the-optional-theme)** (`src/theme/`) adds a cohesive palette + dashboard frame in one link.
 
@@ -152,8 +152,8 @@ a few **shared modules** — the engine and the standalone utilities:
 
 ### Native-style desktop (Tauri / Wails / Electron)
 
-A custom `<puredashboard-titlebar>` for frameless windows plus an optional macOS **skin**
-(`theme/native.css` — vibrancy, hairlines, macOS controls) turn the same components into
+A custom `<puredashboard-titlebar>` for frameless windows plus an optional macOS **preset**
+(`theme/presets/macos.css` — vibrancy, hairlines, macOS controls) turn the same components into
 a native-feeling desktop app. Recipe: [docs/DESKTOP.md](docs/DESKTOP.md).
 
 | Frameless macOS window · dark | · light |
@@ -263,7 +263,9 @@ Every component is **token-driven** — it reads your `--accent`, `--panel`, `--
 
    Light or dark follows the OS; force a mode with `<html data-theme="light">` /
    `data-theme="dark">`. Override any token from your own CSS to retheme everything at
-   once — per-mode colours as `light-dark(<light>, <dark>)`. Full details in
+   once — per-mode colours as `light-dark(<light>, <dark>)`. Six presets (`neutral`,
+   `macos`, `windows`, `github`, `material`, `ant`) ship in `theme/presets/`; turn one on with
+   `<html data-skin="github">`. Writing your own (or asking an AI to): `src/_theming.md`. Full details in
    [USAGE.md → Theming](docs/USAGE.md#theming).
 
 ---

@@ -19,7 +19,7 @@ puredashboard-copy {
   --pd-panel:     var(--panel,    Canvas);
   --pd-panel-2:   var(--panel-2,  color-mix(in srgb, CanvasText 5%, Canvas));
   --pd-border:    var(--border,   color-mix(in srgb, CanvasText 16%, Canvas));
-  --pd-radius:    var(--radius-sm, var(--radius, 8px));   /* same corner as <puredashboard-button> */
+  --pd-radius:    var(--radius-control, var(--radius-sm, 8px));   /* same corner as <puredashboard-button> */
   --pd-duration:  var(--duration-fast, 120ms);
   --pd-ease:      var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
   --pd-focus-ring: var(--focus-ring, 0 0 0 3px color-mix(in srgb, var(--pd-accent) 40%, transparent));
@@ -37,7 +37,7 @@ puredashboard-copy {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2, 8px);
   min-height: var(--pd-copy-h);
   padding: 0 var(--pd-copy-pad);
-  border: 1px solid var(--pd-border);
+  border: var(--border-width, 1px) solid var(--pd-border);
   border-radius: var(--pd-radius);
   background: var(--pd-panel);
   color: var(--pd-text);

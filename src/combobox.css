@@ -24,7 +24,7 @@ puredashboard-combobox {
   --pd-border:    var(--border,   color-mix(in srgb, CanvasText 16%, Canvas));
   --pd-border-2:  var(--border-2, color-mix(in srgb, CanvasText 26%, Canvas));
   --pd-red:       var(--red,      #dc2626);
-  --pd-radius:    var(--radius,   10px);
+  --pd-radius:    var(--radius-control, var(--radius-sm, 8px));
   --pd-focus-ring: var(--focus-ring, 0 0 0 3px color-mix(in srgb, var(--pd-accent) 40%, transparent));
   --pd-danger-bg: var(--danger-bg, color-mix(in srgb, var(--pd-red) 12%, transparent));
   --pd-shadow:    var(--shadow-2, 0 4px 12px rgba(0, 0, 0, 0.28));
@@ -53,8 +53,10 @@ puredashboard-combobox {
   font-size: var(--font-size-md, 13px);
   line-height: var(--line-normal, 1.5);
   color: var(--pd-text);
-  background: var(--pd-panel);
-  border: 1px solid var(--pd-border);
+  background: var(--control-bg, var(--pd-panel));
+  border: var(--border-width, 1px) solid var(--control-border, var(--pd-border));
+  border-bottom-color: var(--control-border-bottom, var(--control-border, var(--pd-border)));
+  box-shadow: var(--control-shadow, none);
   border-radius: var(--pd-radius);
   outline: none;
   transition: border-color var(--pd-duration) var(--pd-ease), box-shadow var(--pd-duration) var(--pd-ease);
@@ -110,7 +112,7 @@ puredashboard-combobox {
   min-height: var(--pd-combobox-height);
   padding: 3px calc(var(--pd-combobox-pad-x) + 1.4em) 3px 4px;
   background: var(--pd-panel);
-  border: 1px solid var(--pd-border);
+  border: var(--border-width, 1px) solid var(--pd-border);
   border-radius: var(--pd-radius);
   transition: border-color var(--pd-duration) var(--pd-ease), box-shadow var(--pd-duration) var(--pd-ease);
 }
@@ -144,7 +146,7 @@ puredashboard-combobox {
   --pd-panel-3:   var(--panel-3,  color-mix(in srgb, CanvasText 9%, Canvas));
   --pd-border:    var(--border,   color-mix(in srgb, CanvasText 16%, Canvas));
   --pd-red:       var(--red,      #dc2626);
-  --pd-radius:    var(--radius,   10px);
+  --pd-radius:    var(--radius-overlay, var(--radius, 10px));
   --pd-shadow:    var(--shadow-2, 0 4px 12px rgba(0, 0, 0, 0.28));
   --pd-z:         var(--z-dropdown, 1000);
 
@@ -155,7 +157,7 @@ puredashboard-combobox {
   margin: 0;
   background: var(--pd-panel);
   color: var(--pd-text);
-  border: 1px solid var(--pd-border);
+  border: var(--border-width, 1px) solid var(--pd-border);
   border-radius: var(--pd-radius);
   box-shadow: var(--pd-shadow);
   font: inherit;

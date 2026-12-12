@@ -1,0 +1,52 @@
+/* PureDashboard preset — github (OPTIONAL). Inspired by GitHub's Primer; not a GitHub product.
+ *
+ *   <html data-skin="github">  +  theme/tokens.css  +  theme/presets/github.css
+ *
+ * Primer neutrals, 6px corners, clear 1px borders, almost no shadow, Primer blue.
+ * Tokens only — see src/_theming.md.
+ */
+[data-skin="github"] {
+  --bg:       light-dark(#f6f8fa, #010409);
+  --panel:    light-dark(#ffffff, #0d1117);
+  --panel-2:  light-dark(#f6f8fa, #151b23);
+  --panel-3:  light-dark(#eff2f5, #212830);
+  --border:   light-dark(#d1d9e0, #3d444d);
+  --border-2: light-dark(#afb8c1, #656c76);
+  --text:     light-dark(#1f2328, #f0f6fc);
+  --muted:    light-dark(#59636e, #9198a1);
+  --faint:    light-dark(#818b98, #656c76);
+
+  --accent:        light-dark(#0969da, #4493f8);
+  --accent-hover:  light-dark(#0860ca, #539bf5);
+  --accent-active: light-dark(#0757ba, #316dca);
+  --accent-ink:    light-dark(#ffffff, #010409);
+  --red:   light-dark(#d1242f, #f85149);
+  --green: light-dark(#1a7f37, #3fb950);
+  --amber: light-dark(#9a6700, #d29922);
+  --danger-ink:  light-dark(#ffffff, #010409);
+  --success-ink: light-dark(#ffffff, #010409);
+  --warning-ink: light-dark(#ffffff, #010409);
+  --ring-width: 2px;
+  --focus-color: light-dark(#0969da, #1f6feb);
+
+  --radius-sm: 6px;
+  --radius: 6px;
+  --radius-lg: 12px;
+  --radius-overlay: 12px;
+
+  --shadow-1: 0 1px 0 light-dark(rgba(31, 35, 40, 0.04), rgba(1, 4, 9, 0.3));
+  --shadow-2: 0 1px 3px light-dark(rgba(31, 35, 40, 0.12), rgba(1, 4, 9, 0.5));
+  --shadow-3: 0 8px 24px light-dark(rgba(66, 74, 83, 0.12), rgba(1, 4, 9, 0.6));
+  --shadow-overlay: var(--shadow-3);
+  --button-bg: light-dark(#f6f8fa, #212830);
+  --control-shadow: 0 1px 0 light-dark(rgba(31, 35, 40, 0.04), rgba(1, 4, 9, 0.3));
+
+  --font-size-md: 14px;
+  --control-height-sm: 28px;
+  --control-height-md: 32px;
+  --control-height-lg: 40px;
+  --heading-weight: 600;
+  --overline-transform: none;
+  --overline-tracking: normal;
+  --overline-size: var(--font-size-sm);
+}

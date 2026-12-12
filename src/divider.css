@@ -21,7 +21,7 @@ puredashboard-divider {
 .puredashboard-divider--horizontal {
   display: block;
   block-size: 0;
-  border-block-start: 1px solid var(--pd-divider-color);
+  border-block-start: var(--separator-width, 1px) solid var(--pd-divider-color);
   margin-block: var(--pd-divider-spacing);
 }
 
@@ -38,7 +38,7 @@ puredashboard-divider {
 .puredashboard-divider__line {
   flex: 1 1 auto;
   block-size: 0;
-  border-block-start: 1px solid var(--pd-divider-color);
+  border-block-start: var(--separator-width, 1px) solid var(--pd-divider-color);
 }
 .puredashboard-divider__text {
   flex: 0 0 auto;
@@ -60,7 +60,7 @@ puredashboard-divider {
   inline-size: 0;
   block-size: 1em;
   vertical-align: middle;
-  border-inline-start: 1px solid var(--pd-divider-color);
+  border-inline-start: var(--separator-width, 1px) solid var(--pd-divider-color);
   margin-inline: var(--pd-divider-spacing);
 }
 

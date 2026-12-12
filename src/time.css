@@ -17,7 +17,7 @@ puredashboard-time {
   --pd-border:    var(--border,   color-mix(in srgb, CanvasText 16%, Canvas));
   --pd-border-2:  var(--border-2, color-mix(in srgb, CanvasText 26%, Canvas));
   --pd-red:       var(--red,      #dc2626);
-  --pd-radius:    var(--radius,   10px);
+  --pd-radius:    var(--radius-control, var(--radius-sm, 8px));
   --pd-focus-ring: var(--focus-ring, 0 0 0 3px color-mix(in srgb, var(--pd-accent) 40%, transparent));
   --pd-danger-bg: var(--danger-bg, color-mix(in srgb, var(--pd-red) 12%, transparent));
   --pd-time-height: var(--control-height-md, 34px);
@@ -36,8 +36,10 @@ puredashboard-time {
   font-size: var(--font-size-md, 13px);
   line-height: var(--line-normal, 1.5);
   color: var(--pd-text);
-  background: var(--pd-panel);
-  border: 1px solid var(--pd-border);
+  background: var(--control-bg, var(--pd-panel));
+  border: var(--border-width, 1px) solid var(--control-border, var(--pd-border));
+  border-bottom-color: var(--control-border-bottom, var(--control-border, var(--pd-border)));
+  box-shadow: var(--control-shadow, none);
   border-radius: var(--pd-radius);
   outline: none;
   transition: border-color var(--pd-duration) var(--pd-ease), box-shadow var(--pd-duration) var(--pd-ease);

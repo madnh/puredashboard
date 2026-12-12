@@ -46,7 +46,7 @@ puredashboard-tag {
   line-height: var(--line-tight, 1.25);
   color: var(--pd-tag-fg);
   background: var(--pd-tag-bg);
-  border: 1px solid var(--pd-tag-border);
+  border: var(--border-width, 1px) solid var(--pd-tag-border);
   border-radius: var(--pd-tag-radius);
   white-space: nowrap;
   vertical-align: middle;

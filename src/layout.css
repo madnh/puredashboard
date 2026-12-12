@@ -39,9 +39,11 @@ puredashboard-header {
   box-sizing: border-box;
   height: var(--pd-header-height, calc(var(--control-height-lg, 42px) * 1.4));
   padding: 0 var(--sp-4, 16px);
-  background: var(--pd-header-bg, var(--panel, Canvas));
+  background: var(--pd-header-bg, var(--header-bg, var(--panel, Canvas)));
+  -webkit-backdrop-filter: var(--header-backdrop, none);
+  backdrop-filter: var(--header-backdrop, none);
   color: var(--text, CanvasText);
-  border-bottom: 1px solid var(--border, color-mix(in srgb, CanvasText 16%, Canvas));
+  border-bottom: var(--separator-width, 1px) solid var(--border, color-mix(in srgb, CanvasText 16%, Canvas));
 }
 
 /* Header sections — author-applied classes that split the bar into start / centre /
@@ -81,7 +83,7 @@ puredashboard-footer {
   padding: var(--sp-3, 12px) var(--sp-4, 16px);
   background: var(--pd-footer-bg, var(--panel, Canvas));
   color: var(--muted, color-mix(in srgb, CanvasText 60%, Canvas));
-  border-top: 1px solid var(--border, color-mix(in srgb, CanvasText 16%, Canvas));
+  border-top: var(--separator-width, 1px) solid var(--border, color-mix(in srgb, CanvasText 16%, Canvas));
   font-size: var(--font-size-sm, 12px);
   text-align: center;
 }
@@ -106,8 +108,10 @@ puredashboard-sider {
   --pd-nav-active-bg: var(--sidebar-active, var(--panel-3, color-mix(in srgb, CanvasText 12%, Canvas)));
   --pd-nav-border:    var(--pd-sider-border);
   background: var(--pd-sider-bg, var(--sidebar-bg, var(--panel, Canvas)));
+  -webkit-backdrop-filter: var(--sidebar-backdrop, none);
+  backdrop-filter: var(--sidebar-backdrop, none);
   color: var(--pd-sider-text);
-  border-right: 1px solid var(--pd-sider-border);
+  border-right: var(--separator-width, 1px) solid var(--pd-sider-border);
   transition: width var(--duration-base, 200ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
               margin var(--duration-base, 200ms) var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
 }
@@ -176,7 +180,7 @@ puredashboard-sider[collapsed] .puredashboard-sider__expanded-only { display: no
   background: var(--pd-nav-hover);
   color: var(--pd-nav-muted);
   border: 0;
-  border-top: 1px solid var(--pd-sider-border);
+  border-top: var(--separator-width, 1px) solid var(--pd-sider-border);
   border-radius: 0;   /* flush with the square sider */
   cursor: pointer;
   font-size: var(--font-size-lg, 15px);
@@ -266,8 +270,8 @@ puredashboard-sider[closed] > :not(.puredashboard-sider__rail) { visibility: hid
 /* floating: a card inset from the layout edges. */
 puredashboard-sider[variant="floating"] {
   margin: var(--sp-2, 8px);
-  border: 1px solid var(--pd-sider-border);
-  border-radius: var(--radius, 10px);
+  border: var(--border-width, 1px) solid var(--pd-sider-border);
+  border-radius: var(--radius-surface, var(--radius, 10px));
   box-shadow: var(--shadow-1, 0 1px 2px rgba(0, 0, 0, 0.2));
 }
 puredashboard-sider[variant="floating"] .puredashboard-sider__trigger {
@@ -286,8 +290,8 @@ puredashboard-layout:has(> puredashboard-sider[variant="inset"]) > puredashboard
   margin: var(--sp-2, 8px);
   margin-inline-start: 0;
   background: var(--panel, Canvas);
-  border: 1px solid var(--border, color-mix(in srgb, CanvasText 16%, Canvas));
-  border-radius: var(--radius, 10px);
+  border: var(--border-width, 1px) solid var(--border, color-mix(in srgb, CanvasText 16%, Canvas));
+  border-radius: var(--radius-surface, var(--radius, 10px));
   box-shadow: var(--shadow-1, 0 1px 2px rgba(0, 0, 0, 0.2));
   overflow: hidden;
 }

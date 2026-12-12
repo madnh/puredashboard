@@ -1,0 +1,54 @@
+/* PureDashboard preset — ant (OPTIONAL). Inspired by Ant Design 5; not an Ant Group product.
+ *
+ *   <html data-skin="ant">  +  theme/tokens.css  +  theme/presets/ant.css
+ *
+ * Ant's neutral greys, 6px corners, 14px body and its blue — one step darker than
+ * #1677ff so white text on it reaches 4.5:1 — with layered overlay shadows.
+ * Tokens only — see src/_theming.md.
+ */
+[data-skin="ant"] {
+  --bg:       light-dark(#f5f5f5, #000000);
+  --panel:    light-dark(#ffffff, #141414);
+  --panel-2:  light-dark(#fafafa, #1d1d1d);
+  --panel-3:  light-dark(#f0f0f0, #262626);
+  --border:   light-dark(#d9d9d9, #424242);
+  --border-2: light-dark(#bfbfbf, #595959);
+  --text:     light-dark(#1f1f1f, #dbdbdb);
+  --muted:    light-dark(#595959, #a6a6a6);
+  --faint:    light-dark(#8c8c8c, #737373);
+
+  --accent:        #1668dc;
+  --accent-hover:  light-dark(#4096ff, #3c89e8);
+  --accent-active: light-dark(#0958d9, #1554ad);
+  --accent-ink:    #ffffff;
+  --red:   light-dark(#d9363e, #dc4446);
+  --green: light-dark(#389e0d, #49aa19);
+  --amber: light-dark(#d48806, #d89614);
+  --danger-ink:  light-dark(#ffffff, #000000);
+  --success-ink: #000000;
+  --warning-ink: #000000;
+  --focus-color: rgba(5, 145, 255, 0.25);
+
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --radius-control: 6px;
+  --radius-overlay: 8px;
+
+  --shadow-1: 0 1px 2px light-dark(rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.3)), 0 1px 6px -1px light-dark(rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.2));
+  --shadow-2: 0 6px 16px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.32)), 0 3px 6px -4px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.48));
+  --shadow-3: 0 6px 16px light-dark(rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.32)), 0 3px 6px -4px light-dark(rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.48)), 0 9px 28px 8px light-dark(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.2));
+  --shadow-overlay: var(--shadow-3);
+  --button-bg: var(--panel);
+  --control-shadow: 0 2px 0 light-dark(rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.1));
+
+  --font-size-md: 14px;
+  --control-height-sm: 24px;
+  --control-height-md: 32px;
+  --control-height-lg: 40px;
+  --control-pad-x: 11px;
+  --heading-weight: 600;
+  --overline-transform: none;
+  --overline-tracking: normal;
+  --overline-size: var(--font-size-md);
+}

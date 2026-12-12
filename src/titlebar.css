@@ -14,7 +14,7 @@
 puredashboard-titlebar {
   --pd-titlebar-text:    var(--text,     CanvasText);
   --pd-titlebar-muted:   var(--muted,    color-mix(in srgb, CanvasText 60%, Canvas));
-  --pd-titlebar-bg:      var(--panel,    Canvas);
+  --pd-titlebar-bg:      var(--header-bg, var(--panel, Canvas));
   --pd-titlebar-hover:   var(--panel-2,  color-mix(in srgb, CanvasText 8%, Canvas));
   --pd-titlebar-border:  var(--border,   color-mix(in srgb, CanvasText 16%, Canvas));
   --pd-titlebar-danger:  var(--danger,   var(--red, #dc2626));
@@ -31,7 +31,9 @@ puredashboard-titlebar {
   height: var(--pd-titlebar-height);
   color: var(--pd-titlebar-text);
   background: var(--pd-titlebar-bg);
-  border-bottom: 1px solid var(--pd-titlebar-border);
+  -webkit-backdrop-filter: var(--header-backdrop, none);
+  backdrop-filter: var(--header-backdrop, none);
+  border-bottom: var(--separator-width, 1px) solid var(--pd-titlebar-border);
   font-family: var(--sans, inherit);
   font-size: var(--font-size-sm, 12px);
   line-height: 1;

@@ -22,7 +22,7 @@ body {
  * of pagination, on disabled steppers and tabs, on json-view's copy button, etc. */
 :where(a) { color: var(--accent); text-decoration: none; }
 :where(a:hover) { text-decoration: underline; }
-h1, h2, h3 { margin: 0; letter-spacing: -0.01em; }
+h1, h2, h3 { margin: 0; letter-spacing: var(--heading-tracking, -0.01em); font-weight: var(--heading-weight, bold); }
 
 /* stroke-based icon class (follows currentColor; 1em → scales with font) */
 .ic {

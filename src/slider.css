@@ -122,6 +122,6 @@ puredashboard-slider {
   text-align: center;
   color: var(--pd-text);
   background: var(--pd-panel-2);
-  border: 1px solid var(--pd-border);
+  border: var(--border-width, 1px) solid var(--pd-border);
   border-radius: var(--radius-sm, 8px);
 }

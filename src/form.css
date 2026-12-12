@@ -37,8 +37,8 @@ puredashboard-form[direction="row"] > .puredashboard-form__form {
  * restyle or drop it freely. */
 .puredashboard-form__error-summary {
   padding: var(--sp-3, 12px);
-  border: 1px solid var(--pd-danger);
-  border-radius: var(--radius, 10px);
+  border: var(--border-width, 1px) solid var(--pd-danger);
+  border-radius: var(--radius-surface, var(--radius, 10px));
   color: var(--pd-danger);
   font-size: var(--font-size-sm, 12px);
 }

@@ -2,8 +2,8 @@
 
 PureDashboard is a plain-DOM UI layer, so it drops straight into a webview-based
 desktop shell. This guide shows how to get a **native-feeling, frameless window**
-with a custom `<puredashboard-titlebar>` and the optional **macOS skin**
-(`theme/native.css`), on **Tauri** and **Wails**.
+with a custom `<puredashboard-titlebar>` and the optional **macOS preset**
+(`theme/presets/macos.css`), on **Tauri** and **Wails**.
 
 The pieces:
 
@@ -17,7 +17,7 @@ The pieces:
 ```html
 <html data-theme="dark" data-skin="macos">
   <link rel="stylesheet" href="/vendor/puredashboard/theme/tokens.css" />
-  <link rel="stylesheet" href="/vendor/puredashboard/theme/native.css" />  <!-- the macOS skin -->
+  <link rel="stylesheet" href="/vendor/puredashboard/theme/presets/macos.css" />  <!-- the macOS preset -->
   <link rel="stylesheet" href="/vendor/puredashboard/components.css" />
   …
   <puredashboard-titlebar title="Acme Admin"></puredashboard-titlebar>

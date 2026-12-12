@@ -13,7 +13,7 @@ puredashboard-list {
   --pd-panel:   var(--panel,   Canvas);
   --pd-panel-2: var(--panel-2, color-mix(in srgb, CanvasText 5%, Canvas));
   --pd-border:  var(--border,  color-mix(in srgb, CanvasText 16%, Canvas));
-  --pd-radius:  var(--radius,  10px);
+  --pd-radius: var(--radius-surface, var(--radius, 10px));
   --pd-sp-2:    var(--sp-2,    8px);
   --pd-sp-3:    var(--sp-3,    12px);
   --pd-sp-4:    var(--sp-4,    16px);
@@ -25,7 +25,7 @@ puredashboard-list {
 }
 
 .puredashboard-list__panel { background: var(--pd-panel); border-radius: var(--pd-radius); }
-.puredashboard-list__panel--bordered { border: 1px solid var(--pd-border); overflow: hidden; }
+.puredashboard-list__panel--bordered { border: var(--border-width, 1px) solid var(--pd-border); overflow: hidden; }
 
 .puredashboard-list__header,
 .puredashboard-list__footer {
@@ -34,8 +34,8 @@ puredashboard-list {
   color: var(--pd-muted);
   background: var(--pd-panel-2);
 }
-.puredashboard-list__header { font-weight: 600; border-bottom: 1px solid var(--pd-border); }
-.puredashboard-list__footer { border-top: 1px solid var(--pd-border); }
+.puredashboard-list__header { font-weight: 600; border-bottom: var(--separator-width, 1px) solid var(--pd-border); }
+.puredashboard-list__footer { border-top: var(--separator-width, 1px) solid var(--pd-border); }
 
 .puredashboard-list__list { list-style: none; margin: 0; padding: 0; }
 
@@ -51,14 +51,14 @@ puredashboard-list {
   padding: var(--pd-list-pad-y) var(--pd-sp-4);
   font-size: var(--pd-font-md);
   color: var(--pd-text);
-  border-bottom: 1px solid var(--pd-border);
+  border-bottom: var(--separator-width, 1px) solid var(--pd-border);
 }
 .puredashboard-list__item:last-child { border-bottom: none; }
 /* split=false removes the dividers between rows */
 .puredashboard-list__list--no-split .puredashboard-list__item { border-bottom: none; }
 
 .puredashboard-list__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.puredashboard-list__title { font-weight: 600; color: var(--pd-text); }
+.puredashboard-list__title { font-weight: var(--heading-weight, 600); color: var(--pd-text); }
 .puredashboard-list__desc { font-size: var(--pd-font-sm); color: var(--pd-muted); }
 .puredashboard-list__extra { flex: none; margin-left: auto; font-size: var(--pd-font-sm); color: var(--pd-faint); white-space: nowrap; }
 

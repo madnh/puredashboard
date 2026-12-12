@@ -15,14 +15,14 @@ puredashboard-descriptions {
   --pd-faint:     var(--faint,    color-mix(in srgb, CanvasText 45%, Canvas));
   --pd-panel-2:   var(--panel-2,  color-mix(in srgb, CanvasText 5%, Canvas));
   --pd-border:    var(--border,   color-mix(in srgb, CanvasText 16%, Canvas));
-  --pd-radius:    var(--radius,   10px);
+  --pd-radius: var(--radius-surface, var(--radius, 10px));
   /* component knob — overridden inline by the `columns` property; default 1 */
   --pd-descriptions-cols: 1;
 }
 
 .puredashboard-descriptions__title {
   font-size: var(--font-size-md, 13px);
-  font-weight: var(--weight-semibold, 600);
+  font-weight: var(--heading-weight, var(--weight-semibold, 600));
   color: var(--pd-text);
   margin-bottom: var(--sp-2, 8px);
 }
@@ -62,7 +62,7 @@ puredashboard-descriptions {
 .puredashboard-descriptions__list--bordered {
   gap: 1px;
   background: var(--pd-border);
-  border: 1px solid var(--pd-border);
+  border: var(--border-width, 1px) solid var(--pd-border);
   border-radius: var(--pd-radius);
   overflow: hidden;
 }

@@ -30,7 +30,7 @@ puredashboard-tooltip {
   padding: var(--sp-1, 4px) var(--sp-2, 8px);
   background: var(--pd-tooltip-bg);
   color: var(--pd-tooltip-text);
-  border: 1px solid var(--pd-tooltip-border);
+  border: var(--border-width, 1px) solid var(--pd-tooltip-border);
   border-radius: var(--pd-tooltip-radius);
   box-shadow: var(--pd-tooltip-shadow);
   font: inherit;

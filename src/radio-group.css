@@ -51,7 +51,7 @@ puredashboard-radio-group {
   box-sizing: border-box;
   width: var(--pd-radio-size);
   height: var(--pd-radio-size);
-  border: 1px solid var(--pd-border-2);
+  border: var(--border-width, 1px) solid var(--pd-border-2);
   border-radius: var(--pd-radius-full);
   background: var(--pd-panel);
   transition: border-color var(--pd-duration) var(--pd-ease), box-shadow var(--pd-duration) var(--pd-ease);

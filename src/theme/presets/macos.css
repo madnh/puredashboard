@@ -1,0 +1,58 @@
+/* PureDashboard preset — macOS (OPTIONAL). Inspired by the macOS desktop; not an Apple product.
+ *
+ *   <html data-skin="macos">                       (with or without data-theme)
+ *   <link rel="stylesheet" href="LIB/theme/tokens.css">
+ *   <link rel="stylesheet" href="LIB/theme/presets/macos.css">
+ *
+ * Tokens only (see src/_theming.md): smaller corners, compact controls, hairline separators,
+ * the system accent, and vibrancy — a translucent, blurred title bar, header and sidebar.
+ * The one rule that is not a token is the thin overlay scrollbar at the end: scrollbars
+ * belong to the page, not to a component, so no component knob covers them.
+ *
+ * Real vibrancy (the desktop blurred behind the window) needs a translucent native window —
+ * see docs/DESKTOP.md (Tauri `transparent` + `macos-private-api`; Wails `WindowIsTranslucent`).
+ * Without it the blur still frosts the content scrolling under the bars.
+ */
+[data-skin="macos"] {
+  /* shape + density: smaller radii, compact controls */
+  --radius-sm: 5px;
+  --radius: 7px;
+  --radius-lg: 11px;
+  --control-height-sm: 22px;
+  --control-height-md: 28px;
+  --control-height-lg: 36px;
+  --control-pad-x: 10px;
+  --font-size-md: 13px;
+
+  /* system accent, one step darker than #007aff / #0a84ff: white text on those is 4.0:1 /
+   * 3.7:1, on these 5.2:1 / 4.8:1 */
+  --accent:        light-dark(#0068da, #0070e0);
+  --accent-hover:  light-dark(#007aff, #0a84ff);
+  --accent-active: light-dark(#0058b9, #0060c4);
+  --accent-ink: #ffffff;
+  --ring-width: 3.5px;
+  --focus-color: color-mix(in srgb, var(--accent) 35%, transparent);
+
+  /* hairlines between regions, rows and sections */
+  --separator-width: 0.5px;
+
+  /* vibrancy: translucent + blurred chrome */
+  --sidebar-bg: color-mix(in srgb, var(--panel) 68%, transparent);
+  --sidebar-backdrop: saturate(180%) blur(20px);
+  --header-bg: color-mix(in srgb, var(--panel) 68%, transparent);
+  --header-backdrop: saturate(180%) blur(20px);
+
+  /* source-list rows: a soft rounded selection */
+  --pd-nav-radius: 6px;
+}
+
+/* ── thin overlay scrollbars (page-level; not a component token) ─────────── */
+[data-skin="macos"] ::-webkit-scrollbar { width: 11px; height: 11px; }
+[data-skin="macos"] ::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, currentColor 22%, transparent);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+[data-skin="macos"] ::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, currentColor 34%, transparent); background-clip: padding-box; }
+[data-skin="macos"] ::-webkit-scrollbar-track { background: transparent; }

@@ -10,12 +10,37 @@ the API may still change between minor versions.
 ## [Unreleased]
 
 ### Added
+- **Theme presets** (`theme/presets/`): `neutral` (shadcn/ui zinc), `macos`, `windows`
+  (Fluent 2), `github` (Primer), `material` (Material 3) and `ant` (Ant Design 5). Turn one
+  on with `<html data-skin="github">` + `theme/presets/github.css` after `tokens.css`. Each
+  is tokens only — no component selector — and reaches 4.5:1 for text, accent ink and
+  status ink in light and dark; `test/presets.test.mjs` computes those ratios from the
+  token values. Inspired by those design systems; not their products.
+- **22 optional theme knobs** read by the components, so a theme can restyle what used to
+  be hard-coded: line weight (`--border-width`, `--separator-width`), corners by role
+  (`--radius-control`, `--radius-surface`, `--radius-overlay`), text fields and buttons
+  (`--control-bg`, `--control-border`, `--control-border-bottom`, `--control-shadow`,
+  `--button-bg`), type (`--heading-weight`, `--heading-tracking`, `--overline-transform`,
+  `--overline-tracking`, `--overline-size`), translucent chrome (`--header-bg`,
+  `--header-backdrop`, `--sidebar-backdrop`) and ink on status fills (`--danger-ink`,
+  `--success-ink`, `--warning-ink`, `--backdrop-color`). They are deliberately NOT declared
+  in `tokens.css` (listed in a comment there): each use is `var(--knob, <previous value>)`,
+  so nothing changes until a theme sets one, and a subtree that overrides `--border` or
+  `--radius-sm` still reaches the controls inside it. Hard-coded font sizes / weights in
+  table, upload, markdown and dialog now go through `--font-size-*` / `--weight-*`.
 - **`--focus-color` token** (`theme/tokens.css`): the focus-ring colour on its own.
   `--focus-ring` is now `0 0 0 var(--ring-width) var(--focus-color)`, so a theme changes the
   ring by setting the colour and/or `--ring-width`; the few rings drawn as an inset outline
   (menu items, menubar) use the same colour. Same resolved value as before.
 
 ### Changed
+- **The macOS skin is now `theme/presets/macos.css`**, written with tokens only (hairlines
+  through `--separator-width`, vibrancy through `--sidebar-bg` / `--header-bg` +
+  `--sidebar-backdrop` / `--header-backdrop`). `theme/native.css` still works: it only
+  `@import`s the preset. Two visible differences: the stray second translucent layer behind
+  the nav is gone, and every nav row (not only sub-items) gets the rounded selection. The
+  macOS accent is one step darker (`#0068da` / `#0070e0`): white text on `#007aff` /
+  `#0a84ff` was 4.0:1 / 3.7:1.
 - **Light and dark are one declaration per token: `light-dark(<light>, <dark>)`**
   (`theme/tokens.css`, `theme/native.css`). The mode is `color-scheme` — the OS, or
   `data-theme` when set — and the second and third blocks of light values
@@ -24,12 +49,26 @@ the API may still change between minor versions.
   Every token resolves to the same value as before in all 12 cases measured in Chrome (OS
   light/dark × no / light / dark `data-theme` × with / without the macOS skin), except the
   fix below. **Minimum browser: Chrome/Edge 123, Safari 17.5, Firefox 120** (2024).
+- **Text fields have the same corner as buttons** (`--radius-control`, default
+  `--radius-sm`, 8px): input, select, textarea, date, datetime, time, number, combobox,
+  color, segmented and pagination were `--radius` (10px) next to 8px buttons.
+- **Dialog and toast shadows follow the theme** (`--shadow-overlay`, softer in light mode);
+  they were a fixed dark shadow in both modes. Dialog primary buttons hover with
+  `--accent-hover`, like `<puredashboard-button>`.
 - **A token you override on `:root` now applies in both modes.** Before, the light block
   (`:root:not([data-theme])` in a media query, specificity 0,2,0) beat an app's `:root`
   override, so `:root { --accent: red }` changed only dark mode. Use `light-dark()` for a
   per-mode value.
 
 ### Fixed
+- **Reduced motion wins over a theme.** A theme loaded after `tokens.css` that set
+  `--duration-*` on `:root` or `[data-skin]` overrode the `prefers-reduced-motion` block
+  (same specificity, later file); that block is now `:root:root`. Measured in Chrome with
+  `--force-prefers-reduced-motion`: 0s with a theme setting 300ms.
+- **Text on status fills is readable** (`--danger-ink`, `--success-ink`, `--warning-ink` in
+  `tokens.css`). Solid success / warning buttons were white on the light-mode green / amber
+  (2.6:1 / 2.5:1); the danger dialog button and red badges were white on the dark-mode red
+  (3.3:1). They now use the dark ink there, as the dark-mode accent already did.
 - **`<html data-theme="dark" data-skin="macos">` lost the macOS skin's radii, control sizes,
   accent and focus ring.** The dark block was `:root[data-theme="dark"]` (0,2,0) and outranked
   the skin's `[data-skin="macos"]` (0,1,0). The tokens now sit on plain `:root`; measured, a
