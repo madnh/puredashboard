@@ -9,6 +9,8 @@ the API may still change between minor versions.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-12
+
 ### Added
 - **Theme builder** (`tools/theme-builder/`, dev-only, not shipped): start from a preset
   or paste a theme, change tokens with a live preview of the components or the demo
@@ -1175,7 +1177,8 @@ First public release — extracted into a standalone, zero-dependency, no-build 
 - Toasts now use the elevated `--panel` surface (consistent with `menu` / `dialog`), so
   they read as crisp cards instead of relying on a low-contrast background.
 
-[Unreleased]: https://github.com/madnh/puredashboard/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/madnh/puredashboard/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/madnh/puredashboard/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/madnh/puredashboard/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/madnh/puredashboard/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/madnh/puredashboard/compare/v0.5.0...v0.5.1
