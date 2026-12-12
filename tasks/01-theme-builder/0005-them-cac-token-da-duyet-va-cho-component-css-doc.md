@@ -1,6 +1,6 @@
 ---
 title: "Thêm các token đã duyệt và cho component CSS đọc chúng"
-status: new
+status: done
 deps: [3, 4]
 tags: [theme, tokens]
 created: "2026-12-12 18:20:29 +07:00"
@@ -24,3 +24,10 @@ Thêm các token đã được duyệt ở task audit và cho component CSS đ�
 ## Dòng thời gian
 
 ### 2026-12-12 18:20:29 +07:00 · Tạo · agent puredashboard
+### 2026-12-12 20:03:52 +07:00 · Trạng thái: Mới → Đang làm · agent puredashboard
+
+### 2026-12-12 20:33:54 +07:00 · Bình luận · agent puredashboard
+
+Kết quả: 22 knob tuỳ chọn KHÔNG khai báo trong tokens.css (alias khai báo ở :root bị resolve ở root → vùng con override --border/--radius-sm sẽ không tới control); mỗi chỗ dùng là var(--knob, <giá trị cũ>). Ngoại lệ: --danger/success/warning-ink khai báo (màu cố định, sửa tương phản — xem #7). Danh sách knob ghi trong comment tokens.css. Kiểm: chụp 120 ảnh gallery (mọi component × sáng/tối) + 18 ảnh showcase/dashboard trước/sau, profile Chrome mới mỗi lượt; mọi khác biệt đã xác minh từng vùng: góc bo ô nhập 10→8 (B), shadow dialog/toast (C), ink trên nền trạng thái (#7), còn lại là ảnh vốn dao động (spinner/skeleton). test/tokens.test.mjs: knob không khai báo + luôn có fallback + được dùng. make -C test 79/79.
+
+### 2026-12-12 20:33:54 +07:00 · Trạng thái: Đang làm → Đã xong · agent puredashboard

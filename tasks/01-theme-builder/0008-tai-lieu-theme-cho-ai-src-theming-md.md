@@ -1,6 +1,6 @@
 ---
 title: "Tài liệu theme cho AI: src/_theming.md"
-status: new
+status: done
 deps: [7]
 tags: [theme, docs]
 created: "2026-12-12 18:20:29 +07:00"
@@ -26,3 +26,9 @@ Viết tài liệu để AI dùng thư viện tự tạo theme theo yêu cầu c
 ## Dòng thời gian
 
 ### 2026-12-12 18:20:29 +07:00 · Tạo · agent puredashboard
+
+### 2026-12-12 20:33:54 +07:00 · Bình luận · agent puredashboard
+
+Kết quả: src/_theming.md (luật, scope, bảng token, knob, dịch phong cách → token, preset mẫu, checklist); trỏ từ _agents.md, USAGE, README. Thử thật: một subagent mới chỉ đọc _agents.md + _theming.md + tokens.css, viết theme 'kiểu Linear, accent tím' → qua presets.test (chỉ token, 1 khối, mọi cặp tương phản) và render đúng trên dashboard. Agent đó phát hiện: theme đặt --duration-* đè reduced-motion → sửa (:root:root), đo Chrome --force-prefers-reduced-motion: 0s.
+
+### 2026-12-12 20:33:54 +07:00 · Trạng thái: Mới → Đã xong · agent puredashboard

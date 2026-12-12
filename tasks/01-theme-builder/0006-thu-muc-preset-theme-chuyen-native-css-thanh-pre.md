@@ -1,6 +1,6 @@
 ---
 title: "Thư mục preset theme; chuyển native.css thành preset macos"
-status: new
+status: done
 deps: [5]
 tags: [theme, preset]
 created: "2026-12-12 18:20:29 +07:00"
@@ -24,3 +24,9 @@ Dựng chỗ chứa preset và chuyển skin macOS sang đó làm preset đầu 
 ## Dòng thời gian
 
 ### 2026-12-12 18:20:29 +07:00 · Tạo · agent puredashboard
+
+### 2026-12-12 20:33:54 +07:00 · Bình luận · agent puredashboard
+
+Kết quả: src/theme/presets/macos.css chỉ token (+ scrollbar trang, ghi lý do). native.css giữ tên cũ, chỉ @import preset (đã kiểm: desktop.html qua native.css render như preset). So ảnh desktop.html cũ/mới sáng+tối: giống; khác 2 điểm có chủ ý: hết lớp vibrancy thừa sau nav, mọi dòng nav bo 6px. Docs: DESKTOP.md, README, _agents.md, test/desktop.html.
+
+### 2026-12-12 20:33:54 +07:00 · Trạng thái: Mới → Đã xong · agent puredashboard

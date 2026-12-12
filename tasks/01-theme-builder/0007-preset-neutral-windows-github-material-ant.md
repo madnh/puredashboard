@@ -1,6 +1,6 @@
 ---
 title: "Preset neutral, windows, github, material, ant"
-status: new
+status: done
 deps: [6]
 tags: [theme, preset]
 created: "2026-12-12 18:20:29 +07:00"
@@ -30,3 +30,9 @@ Gợi ý từ thảo luận:
 ## Dòng thời gian
 
 ### 2026-12-12 18:20:29 +07:00 · Tạo · agent puredashboard
+
+### 2026-12-12 20:33:54 +07:00 · Bình luận · agent puredashboard
+
+Kết quả: neutral, windows, github, material, ant (+ macos). test/presets.test.mjs (node, không trình duyệt): chỉ token trong [data-skin=<tên>], không media/[data-theme], tương phản 9 cặp × sáng/tối cho mặc định + mọi preset. Test bắt lỗi có sẵn của theme mặc định: chữ trắng trên xanh lá/vàng (sáng) 2.6/2.5:1, trên đỏ (tối) 3.3:1 → khai báo --danger/success/warning-ink. Accent macOS/Ant tối hơn 1 bậc để đạt 4.5:1. Xem ảnh dashboard từng preset × sáng/tối trong Chrome headless.
+
+### 2026-12-12 20:33:54 +07:00 · Trạng thái: Mới → Đã xong · agent puredashboard
