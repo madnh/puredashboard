@@ -106,9 +106,11 @@ puredashboard-timeline {
 .puredashboard-timeline__list--left > .puredashboard-timeline__item::before  { right: calc(var(--pd-timeline-rail) / 2); transform: translateX(50%); }
 /* alternate: the line runs down the CENTRED rail (the middle grid column) */
 .puredashboard-timeline__list--alternate > .puredashboard-timeline__item::before { left: 50%; transform: translateX(-50%); }
-/* trim the ends: start the thread at the first dot's centre, stop it at the last */
-.puredashboard-timeline__item:first-child::before { top: calc(2px + var(--pd-timeline-dot) / 2); }
-.puredashboard-timeline__item:last-child::before  { bottom: auto; height: calc(2px + var(--pd-timeline-dot) / 2); }
+/* trim the ends: start the thread at the first dot's bottom edge, stop it at the last dot's top
+ * edge. A filled dot hides the line either way; the pending spinner has no fill (an open ring),
+ * so a line drawn to its centre showed through the gap. */
+.puredashboard-timeline__item:first-child::before { top: calc(2px + var(--pd-timeline-dot)); }
+.puredashboard-timeline__item:last-child::before  { bottom: auto; height: 2px; }
 .puredashboard-timeline__item:first-child:last-child::before { display: none; }
 
 /* a custom SVG glyph (or the spinner) fills the dot instead of the plain circle */

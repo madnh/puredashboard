@@ -68,6 +68,10 @@ the API may still change between minor versions.
   per-mode value.
 
 ### Fixed
+- **Timeline: the connector showed through the pending spinner.** The line was drawn to the
+  centre of the first and last dots and hidden by the dot's fill; the pending dot has no fill
+  (an open spinning ring), so the line crossed its gap. The thread now runs from the first
+  dot's bottom edge to the last dot's top edge.
 - **Reduced motion wins over a theme.** A theme loaded after `tokens.css` that set
   `--duration-*` on `:root` or `[data-skin]` overrode the `prefers-reduced-motion` block
   (same specificity, later file); that block is now `:root:root`. Measured in Chrome with
