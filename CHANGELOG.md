@@ -9,6 +9,31 @@ the API may still change between minor versions.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-12
+
+### Changed
+- **Default font stacks name Windows and Linux fonts again** (`theme/tokens.css`,
+  #15). `--sans` is `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  "Helvetica Neue", Arial, "Liberation Sans", system-ui, sans-serif` and `--mono`
+  `ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace`;
+  the built-in `--pd-mono` fallbacks use the same mono stack. v0.5.1 had left everything
+  off macOS to `system-ui` / `monospace`, which on Linux render whatever fontconfig picks:
+  measured in a Playwright container (Chromium 143, Firefox 144, WebKit 26), that was the
+  CJK font WenQuanYi Zen Hei for both sans and mono, where these stacks render Liberation
+  Sans / Liberation Mono. macOS is unchanged (measured in Chrome: SF Pro / SF Mono). Windows
+  was not measured. Still no font is bundled or downloaded.
+- **`json-view` reads the code font from `--mono`** (through `--pd-mono`, like `md` and
+  `color`). BREAKING for anyone who set `--font-mono`: set `--mono` (whole app) or
+  `--pd-mono` on the element instead. Every `font-family` in `src/` now goes through `--sans`
+  or `--mono`; see "Fonts" in `docs/USAGE.md`.
+
+### Fixed
+- **Markdown: an escaped pipe `\|` in a table cell no longer splits the cell** (`md.js`).
+  As in GFM, `\|` is a literal `|`, also inside a code span, so `` `x\|y` `` renders as
+  the code `x|y` in one cell instead of adding columns (#16).
+- **Markdown: a code span may cross a line break inside a paragraph** (`md.js`). The line
+  ending renders as a space, as in GFM; before, both backticks showed literally (#16).
+
 ## [0.6.0] - 2026-12-12
 
 ### Added
@@ -1054,7 +1079,8 @@ First public release — extracted into a standalone, zero-dependency, no-build 
 - Toasts now use the elevated `--panel` surface (consistent with `menu` / `dialog`), so
   they read as crisp cards instead of relying on a low-contrast background.
 
-[Unreleased]: https://github.com/madnh/puredashboard/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/madnh/puredashboard/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/madnh/puredashboard/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/madnh/puredashboard/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/madnh/puredashboard/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/madnh/puredashboard/compare/v0.4.2...v0.5.0
