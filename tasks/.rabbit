@@ -1,0 +1,8 @@
+{
+  "folder": "tasks",
+  "kind": "pluginFolder",
+  "label": "Công việc của dự án",
+  "note": "Thư mục này thuộc plugin “tasks” của Rabbit. Rabbit đọc tệp này để biết chủ thư mục; đừng xoá khi còn dùng plugin.",
+  "plugin": "tasks",
+  "rabbit": 1
+}

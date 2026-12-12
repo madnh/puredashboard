@@ -1,0 +1,8 @@
+{
+  "folder": "design",
+  "kind": "pluginFolder",
+  "label": "Thư mục thiết kế",
+  "note": "Thư mục này thuộc plugin “artifact” của Rabbit. Rabbit đọc tệp này để biết chủ thư mục; đừng xoá khi còn dùng plugin.",
+  "plugin": "artifact",
+  "rabbit": 1
+}
