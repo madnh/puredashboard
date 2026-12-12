@@ -35,7 +35,7 @@ const copy = (props, ariaLabel) => {
   c.addEventListener("copyerror", (e) => console.warn("copy failed:", e.detail.error.message));
   return c;
 };
-const mono = (text, id) => el("code", { id, textContent: text, style: "font-family:var(--font-mono,ui-monospace,monospace); font-size:12px; padding:4px 8px; border-radius:6px; background:var(--panel-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:340px" });
+const mono = (text, id) => el("code", { id, textContent: text, style: "font-family:var(--mono,ui-monospace,monospace); font-size:12px; padding:4px 8px; border-radius:6px; background:var(--panel-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:340px" });
 const note = (text) => el("div", { style: "font-size:12px;color:var(--muted)", textContent: text });
 
 export default {

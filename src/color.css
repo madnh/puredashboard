@@ -22,7 +22,7 @@ puredashboard-color {
   --pd-border:    var(--border,   color-mix(in srgb, CanvasText 16%, Canvas));
   --pd-radius:    var(--radius,   10px);
   --pd-focus-ring: var(--focus-ring, 0 0 0 3px color-mix(in srgb, var(--pd-accent) 40%, transparent));
-  --pd-mono:      var(--mono, ui-monospace, "SF Mono", Menlo, monospace);
+  --pd-mono:      var(--mono, ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace);
   --pd-duration:  var(--duration-fast, 120ms);
   --pd-ease:      var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
   --pd-disabled-opacity: var(--disabled-opacity, 0.55);

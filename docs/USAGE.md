@@ -306,6 +306,44 @@ puredashboard-markdown a  { text-decoration: none; }
 the built-in fallback"* — so it always looks right and themes when you opt in. To start
 fully from scratch, just don't link the component's `.css` and style its plain elements.
 
+### Fonts
+
+Every `font-family` in `src/` goes through one of two variables, so an embedding app
+chooses its fonts by setting variables only — there is no hard-coded stack to patch.
+PureDashboard ships, bundles and downloads **no** font: the defaults only name fonts the
+operating system already has.
+
+| Variable | Used by | Default |
+|---|---|---|
+| `--sans` | the theme's body text (`theme/base.css`); `popconfirm`, `gallery`, `tag`, `titlebar`, `avatar` read it directly. Every other component inherits the page font. | `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Liberation Sans", system-ui, sans-serif` |
+| `--mono` | code and values: `theme/base.css` `code`/`pre`, `md` code, `json-view`, `color`'s hex text | `ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace` |
+
+The defaults are set by `theme/tokens.css`. Without the theme, the components that need a
+code font fall back to the same `--mono` stack on their own. Inside a component the code
+font is read through `--pd-mono` (`md`, `json-view`, `color`), which follows `--mono`: set
+`--mono` for the whole app, or `--pd-mono` on one element to change only that one.
+
+```css
+/* the app's own fonts, everywhere */
+:root {
+  --sans: "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", monospace;
+}
+/* OS UI fonts only (e.g. a macOS app that must use the system fonts) */
+:root {
+  --sans: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+```
+
+Why the defaults name Windows and Linux fonts: `system-ui` and the generic `monospace`
+resolve to whatever the OS font configuration says, which is not always a Latin UI font.
+Measured on Linux (Playwright container, Chromium 143 / Firefox 144 / WebKit 26) with a
+CJK font installed, `system-ui`, `sans-serif` and `monospace` all rendered *WenQuanYi
+Zen Hei*; naming `Arial` / `"Liberation Sans"` and `Consolas` / `"Liberation Mono"`
+rendered Liberation in all three. On macOS (Chrome) every listed stack renders SF Pro /
+SF Mono either way.
+
 ---
 
 ## Per-component API
