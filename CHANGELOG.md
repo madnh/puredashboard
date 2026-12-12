@@ -9,6 +9,38 @@ the API may still change between minor versions.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-12
+
+### Added
+- **`<puredashboard-qr>` and `encodeQR()` — QR codes generated in the browser** (`qr.js`,
+  `qr.css`). The content never leaves the page, so a 2FA `otpauth://` URI with its TOTP
+  secret is safe to show. Versions 1–40, ECC L/M/Q/H (raised automatically when it costs no
+  size), numeric / alphanumeric / byte (UTF-8) modes. Drawn as one SVG path; optional
+  `downloadable` SVG/PNG buttons, plus `toSVG()` / `toPNG()` / `download()`. The code is
+  always dark-on-light, also in dark theme, because many scanners cannot read an inverted
+  code. Non-ASCII text gets an ECI (UTF-8) header automatically: without it a scanner
+  guesses the charset and misreads short text (zbar reads UTF-8 `café` as `caf矇`);
+  `eci="on"|"off"` overrides that per code. When the value does not fit, an `error` event
+  fires like on `<img>` (`qr.onerror` works; `detail` = `{ code, ecc, bits, maxBits }`); call
+  `preventDefault()` to replace the built-in message with your own content, or make
+  `labels.tooLong` a function of the detail. Measured with `test/qr-scan.html`: zbar reads
+  every code that has the header; the iPhone 15 Pro camera and Zalo read all of them either
+  way. The SVG's
+  accessible name is `labels.label`, never the content. Pure helpers `encodeQR`, `qrPath`,
+  `qrSvg` are exported. The encoder follows Project Nayuki's QR Code generator (MIT).
+- `tools/qr-fixtures` (dev-only): generates `test/fixtures/qr-golden.json` from Nayuki's
+  `qrcodegen`, cross-checks it against the independent `qrcode` encoder and decodes every
+  matrix with zbar. `test/qr.test.mjs` compares `encodeQR` with it bit for bit.
+- `test/qr-scan.html` and the gallery's QR stories: A/B pairs (with / without ECI) to scan
+  with a phone, a live "try your own content" panel, and the three ways to handle an error.
+
+### Docs
+- **Rule 8a in `docs/DEVELOPMENT.md` — errors follow the `<img onerror>` pattern**: a
+  component that cannot produce its content fires a non-bubbling, cancelable `error` with
+  `detail = { code, …numbers }`, clearing its own content first so a `preventDefault()`
+  handler can show its own. A bubbling failure event must not be named `error` (as
+  `lazy.js`'s `loaderror`). `<puredashboard-qr>` is the reference implementation.
+
 ## [0.5.1] - 2026-11-21
 
 ### Changed
@@ -1022,7 +1054,8 @@ First public release — extracted into a standalone, zero-dependency, no-build 
 - Toasts now use the elevated `--panel` surface (consistent with `menu` / `dialog`), so
   they read as crisp cards instead of relying on a low-contrast background.
 
-[Unreleased]: https://github.com/madnh/puredashboard/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/madnh/puredashboard/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/madnh/puredashboard/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/madnh/puredashboard/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/madnh/puredashboard/compare/v0.4.2...v0.5.0
 [0.4.2]: https://github.com/madnh/puredashboard/compare/v0.4.1...v0.4.2

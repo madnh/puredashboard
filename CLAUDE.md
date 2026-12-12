@@ -75,6 +75,11 @@ common mistake:
   system-color` fallback chain. `src/theme/` (tokens/base/shell/dashboard) is the
   OPTIONAL app-level theme that supplies those tokens; components must work without it.
 - Each component **inlines its own SVG** via a local `svg()` helper — no shared icon module.
+- **A component that cannot produce its content fires `error` like `<img>`**: non-bubbling,
+  cancelable, `detail` = `{ code, …numbers }`, own content cleared before dispatch so a
+  `preventDefault()` handler can show its own. `el.onerror` then works for free. A
+  BUBBLING failure event must NOT be named `error` (see `lazy.js` `loaderror`). Reference:
+  `qr.js`; full rule: `docs/DEVELOPMENT.md` rule 8a.
 - Full design rules + the add-a-component recipe: `docs/DEVELOPMENT.md`.
 
 ### Lifecycle: an element must survive detach + re-attach
@@ -120,6 +125,6 @@ multi-line `html\`<el>\n  text\n</el>\`` puts newlines into `textContent` and fa
   interpolated at a child position actually accepts a string OR a node/nested-`html`
   template — see the "Rich content" recipe in `_agents.md`.
 - **Not published to any registry** (no npm package — by design). Distributed as source +
-  GitHub Releases. Version via git tags + `CHANGELOG.md` (currently `v0.5.1`, `0.x` = API may change).
+  GitHub Releases. Version via git tags + `CHANGELOG.md` (currently `v0.6.0`, `0.x` = API may change).
 - **Pull requests are not accepted** (issues-only; see `CONTRIBUTING.md`). When proposing
   changes, don't add CI/workflow files — a CI pipeline contradicts the no-build story.
