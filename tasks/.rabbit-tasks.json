@@ -2,7 +2,7 @@
   "format": 1,
   "next": {
     "file": 1,
-    "task": 10
+    "task": 11
   },
   "note": "Bộ đếm mã của plugin Tasks (Rabbit). Commit cùng thư mục; đừng sửa tay."
 }
