@@ -236,6 +236,27 @@ const md = document.createElement("puredashboard-markdown");
 md.value = someUntrustedMarkdown;   // rendered with textContent only; href-whitelisted
 ```
 
+### QR code (2FA enrolment, pairing, share links)
+```js
+import "LIB/qr.js";
+const qr = document.createElement("puredashboard-qr");
+qr.value = `otpauth://totp/App:${email}?secret=${secret}&issuer=App`;  // never leaves the page
+qr.size = "200";
+qr.labels = { label: "Authenticator setup code" };   // the SVG's name; do NOT put the secret here
+qr.onerror = (e) => showSecretAsText();   // like <img onerror>; e.detail = { code, ecc, bits, maxBits }
+// your own error UI instead of labels.tooLong:
+//   qr.onerror = (e) => { e.preventDefault(); qr.append(myErrorNode); };
+```
+- Do not use a QR image service: the content (often a secret) would go to a third party.
+- Keep it dark-on-light. `--pd-qr-fg`/`--pd-qr-bg` are for brand colours, not dark mode.
+- Prefer ASCII content: it scans the same everywhere. Percent-encode a URL with
+  non-ASCII characters (`encodeURI`) so it becomes ASCII.
+- Non-ASCII text gets an ECI (UTF-8) header by default (`eci="auto"`); without one,
+  scanners guess the charset and misread short text such as `café`. Set `eci="off"` if
+  the readers your users have mishandle ECI, `eci="on"` to always send it.
+- Too much data (~2,900 bytes at L, ~1,270 at H) shows `labels.tooLong` instead of a code.
+  Also show the value as text (e.g. the TOTP secret) for users who cannot scan.
+
 ### Copy to clipboard (text, HTML or an image)
 ```js
 import "LIB/copy.js";
@@ -510,6 +531,7 @@ Each record: `tag`, `extends`, `summary`, `props[]{name,type,default,desc}`,
 | `puredashboard-result` | `status`(success/error/info/warning/404/403/500), `title`, `subtitle` | — | actions = children |
 | `puredashboard-markdown` | `value` | — | XSS-safe (textContent only). **Do not `cloneNode()` a rendered one** — the copy adopts the original's rendered output as its source; clone declarative `value="…"` markup, or build a new element and set `.value`. Inline children are taken as the source ONCE, on first connect — after that set `.value`. Only a source change repaints, so moving it (a keyed `repeat()` reorder, a drag-drop) costs no re-parse. Bind it as `.value=${x}`, never by interpolating a child — a child `${}` is unsupported and renders stale |
 | `puredashboard-json-view` | `data`(value or JSON string), `theme`(auto + 10 built-in palettes e.g. github-dark/dracula/nord, or a custom mode), `themes`(per-mode palette override), `level`(initial expand depth: 0=all closed, 1=root's fields, …), `maxDepth`/attr `max-depth`(default 64: deeper objects/arrays become one placeholder row with their count, so deep input can't overflow the stack), `copyable` | — | collapsible syntax-highlighted JSON tree; `theme=auto` follows `<html data-theme>`, else the OS; per-value copy (reads textContent on click, keeps escapes) |
+| `puredashboard-qr` | `value`, `ecc`(L/M/Q/H, default M, raised when free), `eci`(auto/on/off: UTF-8 header; auto = only for non-ASCII), `margin`(quiet zone, default 4), `size`(px), `downloadable`, `filename`; methods `toSVG()`/`toPNG()`/`download(fmt)`; prop `qr`(the matrix) | `error`{code:"too-long",ecc,bits,maxBits} (like `<img>`: `qr.onerror` works; no bubble; `preventDefault()` drops the built-in message so you can put your own content in), `render`{version,ecc,mask,size} / {error:"too-long"} / {empty:true} | generated in the browser (safe for a TOTP secret); one SVG path; ALWAYS dark-on-light, also in dark theme (inverted codes do not scan); accessible name is `labels.label`, never the content. Pure `encodeQR(text,opts)` / `qrPath` / `qrSvg` exported too |
 | `puredashboard-lazy` | `trigger`(visible/idle/eager/manual), `rootMargin`, `height`, `unrender`; props `render(host)` / `load()`; methods `renderNow()`/`reset()` | `render`{reason}, `loaderror`{error}, `unrender` | defers building expensive content (json-view, markdown, tables) until it scrolls into view; `<template>` child = zero-JS, `[data-lazy-fallback]` child = your own placeholder |
 
 ### Overlay (wrap a trigger child)

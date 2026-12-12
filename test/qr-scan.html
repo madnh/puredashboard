@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>qr.js — phone scan test (ECI on / off)</title>
+    <link rel="stylesheet" href="../src/qr.css" />
+    <style>
+      body { margin: 0; padding: 24px; font-family: system-ui, sans-serif; background: #f4f4f5; color: #18181b; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      p.lead { margin: 0 0 20px; color: #52525b; max-width: 70ch; line-height: 1.5; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; }
+      .case { background: #fff; border: 1px solid #e4e4e7; border-radius: 10px; padding: 16px; }
+      .case h2 { font-size: 15px; margin: 0 0 4px; }
+      .case code { display: block; font-size: 13px; background: #f4f4f5; padding: 6px 8px; border-radius: 6px; margin-bottom: 12px; word-break: break-all; }
+      .pair { display: flex; gap: 24px; justify-content: center; }
+      figure { margin: 0; text-align: center; }
+      figcaption { font-size: 13px; margin-top: 6px; }
+      figcaption b { font-size: 16px; }
+      .custom { margin-bottom: 20px; }
+      .custom input { width: min(600px, 100%); font: inherit; padding: 6px 8px; }
+    </style>
+  </head>
+  <body>
+    <h1>Thử quét QR bằng điện thoại: có ECI và không có ECI</h1>
+    <p class="lead">
+      Mỗi nội dung có hai mã: <b>A</b> có ECI (khai báo UTF-8), <b>B</b> không có ECI.
+      Quét từng mã bằng các app bạn dùng và so với dòng chữ in phía trên. Ghi lại theo số,
+      ví dụ “Zalo: 2B sai (hiện caf矇), còn lại đúng”. Đưa điện thoại cách màn hình khoảng 20–30 cm.
+    </p>
+    <div class="case custom">
+      <h2>Nội dung tự nhập</h2>
+      <input id="custom" value="Tiền: 100.000đ — Nguyễn Văn A" aria-label="Nội dung QR" />
+      <div class="pair" id="custom-pair"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <script type="module">
+      // The cases and the A/B drawing come from the gallery story, so this page and
+      // PureBook's "Phone scan test" can never drift apart.
+      import "../src/qr.js";
+      import { SCAN_CASES, scanCase, scanFigure } from "./stories/qr.stories.js";
+
+      document.getElementById("grid").append(...SCAN_CASES.map(scanCase));
+
+      const input = document.getElementById("custom");
+      const customPair = document.getElementById("custom-pair");
+      const drawCustom = () => customPair.replaceChildren(scanFigure(input.value, "on", "A", 220), scanFigure(input.value, "off", "B", 220));
+      input.addEventListener("input", drawCustom);
+      drawCustom();
+    </script>
+  </body>
+</html>

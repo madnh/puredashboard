@@ -50,6 +50,7 @@ import list from "./list.stories.js";
 import tree from "./tree.stories.js";
 import collapse from "./collapse.stories.js";
 import jsonView from "./json-view.stories.js";
+import qr from "./qr.stories.js";
 import lazy from "./lazy.stories.js";
 import timeline from "./timeline.stories.js";
 import empty from "./empty.stories.js";
@@ -74,7 +75,7 @@ export const STORIES = [
   divider, space, flex, grid, layout, splitter, titlebar,
   input, textarea, number, select, combobox, checkbox, switchStory, radioGroup, slider, date, time, datetime, color, rate, form, field,
   tabs, breadcrumb, pagination, steps, nav, menubar,
-  table, card, descriptions, statistic, tag, badge, avatar, list, tree, collapse, jsonView, lazy, timeline, empty, md, upload,
+  table, card, descriptions, statistic, tag, badge, avatar, list, tree, collapse, jsonView, qr, lazy, timeline, empty, md, upload,
   dialogStory, menuStory, tooltip, popover, popconfirm,
   alert, progress, meter, spinner, skeleton, result,
 ];

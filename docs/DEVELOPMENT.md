@@ -117,6 +117,46 @@ component** — they're what keep the library coherent, safe, and dependency-fre
   navigation for post-action redirects. Form inputs use form-associated custom elements
   where relevant (`<puredashboard-upload>` submits as native multipart).
 
+### 8a. Errors: the `<img onerror>` pattern
+
+When a component cannot produce its content from its inputs (the value cannot be
+encoded, a resource fails to load), report it the way `<img>` does. Reference
+implementation: `<puredashboard-qr>` (`src/qr.js` `_render`, tests in `test/qr.test.mjs`).
+
+```js
+this.replaceChildren();                       // 1. clear our own content first
+this.dataset.state = "error";                 // 2. a styling/testing hook
+const detail = { code: "too-long", ecc, bits, maxBits };
+const ev = new CustomEvent("error", { detail, cancelable: true });   // bubbles: false
+if (this.dispatchEvent(ev)) {                 // 3. not cancelled → built-in message
+  msg.textContent = this._label("tooLong", detail);   // LABELS entry; may be a function of detail
+  this.appendChild(msg);
+}
+// 4. then the usual state event (`render`, …) reporting the error too
+```
+
+- **Name it `error`.** `HTMLElement` already has an `onerror` property (GlobalEventHandlers),
+  so `el.onerror = fn` works with no code of ours — the same as on `<img>`. Apps already
+  know this shape.
+- **Do not bubble.** A BUBBLING `error` reaches every `window.addEventListener("error")`
+  monitor as a nameless page error — that is why `<puredashboard-lazy>`, whose failure
+  event must bubble, calls it `loaderror` instead. Rule: bubbling → not `error`;
+  `error` → not bubbling. Even non-bubbling, a CAPTURE listener on `window` still sees it
+  (DOM spec: capture runs window → target). Real-user-monitoring tools that record failed
+  `<img>`/`<script>` loads that way may log it; it is a `CustomEvent` with no `src`, so it
+  can be filtered.
+- **Cancelable, and clear BEFORE dispatching.** `preventDefault()` means "I will show
+  something myself": the element is already empty, so the handler can append its own
+  node and nothing after it overwrites that. The next successful render replaces it.
+- **`detail` = a stable `code` + the numbers that explain it**, never a sentence. Words
+  belong to `LABELS`; a label may be a function of `detail` so apps can phrase it.
+- **Tests** (all six): `onerror` property fires; `addEventListener` fires; does not reach an
+  ancestor; `preventDefault()` leaves the app's node as the only content; a function label
+  receives `detail`; a good value afterwards renders normally and fires no `error`.
+- **Do not throw** out of the element for an expected failure — keep throwing for
+  programmer errors (bad option types). The pure function underneath (`encodeQR`) may
+  throw; the element turns that into the event.
+
 ### 9. Accessibility & native elements
 
 - Prefer native `<a>`/`<button>`/`<input>`/`<select>`/`<dialog>` for built-in
@@ -194,6 +234,7 @@ set uniform and safe:
       then regenerate the agent reference: `make -C tools/api-reference` → `src/_components.jsonl`.
 - [ ] jsdom test in `test/<name>.test.mjs`; entry in `test/showcase.html`; `@import` added
       to `src/components.css`.
+- [ ] A failure to produce content fires a non-bubbling, cancelable `error` (rule 8a).
 - [ ] `make -C test` is green.
 
 ---

@@ -74,6 +74,7 @@
 @import "list.css";
 @import "result.css";
 @import "json-view.css";
+@import "qr.css";
 /* overlays & content */
 @import "upload.css";
 @import "dialog.css";
