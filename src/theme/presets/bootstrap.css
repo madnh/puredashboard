@@ -1,0 +1,62 @@
+/* PureDashboard preset — bootstrap (OPTIONAL). Inspired by Bootstrap 5.3; not a product of
+ * the Bootstrap team.
+ *
+ *   <html data-skin="bootstrap">  +  theme/tokens.css  +  theme/presets/bootstrap.css
+ *
+ * Bootstrap's greys, #0d6efd blue, 6px corners, 38px controls on a 16px body, the wide
+ * translucent focus glow and a yellow warning that takes dark text. Dark mode keeps the blue
+ * (on #212529 it still reaches 3:1) and uses Bootstrap's light "emphasis" greens and reds, so
+ * the same colours read as text on the dark panel. Tokens only — see src/_theming.md.
+ */
+[data-skin="bootstrap"] {
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+
+  --bg:       light-dark(#f8f9fa, #212529);
+  --panel:    light-dark(#ffffff, #212529);
+  --panel-2:  light-dark(#f8f9fa, #2b3035);
+  --panel-3:  light-dark(#e9ecef, #343a40);
+  --border:   light-dark(#dee2e6, #495057);
+  --border-2: light-dark(#ced4da, #6c757d);
+  --text:     light-dark(#212529, #dee2e6);
+  --muted:    light-dark(#6c757d, #adb5bd);
+  --faint:    light-dark(#adb5bd, #6c757d);
+
+  --accent:        #0d6efd;
+  --accent-hover:  #0b5ed7;
+  --accent-active: #0a58ca;
+  --accent-ink:    #ffffff;
+  --red:   light-dark(#dc3545, #ea868f);
+  --green: light-dark(#198754, #75b798);
+  --amber: #ffc107;
+  --danger-ink:  light-dark(#ffffff, #000000);
+  --success-ink: light-dark(#ffffff, #000000);
+  --warning-ink: #000000;
+  --focus-color: rgba(13, 110, 253, 0.25);
+  --ring-width: 4px;
+
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --radius-control: 6px;
+  --radius-overlay: 8px;
+
+  --shadow-1: 0 2px 4px light-dark(rgba(0, 0, 0, 0.075), rgba(0, 0, 0, 0.3));
+  --shadow-2: 0 8px 16px light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.45));
+  --shadow-3: 0 16px 48px light-dark(rgba(0, 0, 0, 0.175), rgba(0, 0, 0, 0.55));
+  --shadow-overlay: var(--shadow-2);
+  --button-bg: var(--panel);
+
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --control-height-sm: 31px;
+  --control-height-md: 38px;
+  --control-height-lg: 48px;
+  --control-pad-x: 12px;
+  --heading-weight: 500;
+  --overline-transform: none;
+  --overline-tracking: normal;
+  --overline-size: var(--font-size-md);
+}

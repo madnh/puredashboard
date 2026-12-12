@@ -129,4 +129,5 @@ export const PRESETS = [
   { value: "github", label: "github — Primer" },
   { value: "material", label: "material — Material 3" },
   { value: "ant", label: "ant — Ant Design 5" },
+  { value: "bootstrap", label: "bootstrap — Bootstrap 5.3" },
 ];

@@ -216,6 +216,6 @@ puredashboard-json-view[data-mode="one-dark"] {
 /* icon swap: copy by default, check (green) once copied */
 .puredashboard-json-view__icon { display: inline-flex; }
 .puredashboard-json-view__icon--check { display: none; }
-.puredashboard-json-view__copy--copied { color: var(--success, #2ea043); }
+.puredashboard-json-view__copy--copied { color: var(--success, var(--green, #2ea043)); }
 .puredashboard-json-view__copy--copied .puredashboard-json-view__icon--copy { display: none; }
 .puredashboard-json-view__copy--copied .puredashboard-json-view__icon--check { display: inline-flex; }

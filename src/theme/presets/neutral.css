@@ -21,11 +21,11 @@
   --accent-active: light-dark(#3f3f46, #d4d4d8);
   --accent-ink:    light-dark(#fafafa, #18181b);
   --red:   light-dark(#dc2626, #ef4444);
-  --green: light-dark(#16a34a, #22c55e);
-  --amber: light-dark(#d97706, #f59e0b);
+  --green: light-dark(#15803d, #22c55e);
+  --amber: light-dark(#b45309, #f59e0b);
   --danger-ink:  light-dark(#ffffff, #09090b);
-  --success-ink: #09090b;
-  --warning-ink: #09090b;
+  --success-ink: light-dark(#ffffff, #09090b);
+  --warning-ink: light-dark(#ffffff, #09090b);
   --focus-color: light-dark(rgba(161, 161, 170, 0.6), rgba(113, 113, 122, 0.7));
 
   --radius-sm: 6px;

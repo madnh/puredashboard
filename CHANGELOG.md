@@ -17,7 +17,8 @@ the API may still change between minor versions.
   Edits are text splices — whatever you did not change is exported byte for byte
   (`test/theme-builder.test.mjs`).
 - **Theme presets** (`theme/presets/`): `neutral` (shadcn/ui zinc), `macos`, `windows`
-  (Fluent 2), `github` (Primer), `material` (Material 3) and `ant` (Ant Design 5). Turn one
+  (Fluent 2), `github` (Primer), `material` (Material 3), `ant` (Ant Design 5) and
+  `bootstrap` (Bootstrap 5.3). Turn one
   on with `<html data-skin="github">` + `theme/presets/github.css` after `tokens.css`. Each
   is tokens only — no component selector — and reaches 4.5:1 for text, accent ink and
   status ink in light and dark; `test/presets.test.mjs` computes those ratios from the
@@ -71,10 +72,19 @@ the API may still change between minor versions.
   `--duration-*` on `:root` or `[data-skin]` overrode the `prefers-reduced-motion` block
   (same specificity, later file); that block is now `:root:root`. Measured in Chrome with
   `--force-prefers-reduced-motion`: 0s with a theme setting 300ms.
+- **Solid success / warning buttons ignored the theme's green and amber.** `button.css` read
+  `--success` / `--warning`, which no sheet declares, so the fill was always the built-in
+  `#16a34a` / `#d97706` — a theme or preset that set `--green` / `--amber` changed tags,
+  alerts and badges but not these buttons. They now fall back through `--green` / `--amber`
+  (`--success` / `--warning` still win when set). `test/tokens.test.mjs` now fails when a
+  component reads an app token that tokens.css does not declare.
 - **Text on status fills is readable** (`--danger-ink`, `--success-ink`, `--warning-ink` in
   `tokens.css`). Solid success / warning buttons were white on the light-mode green / amber
   (2.6:1 / 2.5:1); the danger dialog button and red badges were white on the dark-mode red
-  (3.3:1). They now use the dark ink there, as the dark-mode accent already did.
+  (3.3:1). Light mode now darkens the green and amber fills (`#1a7f37`, `#9a6700`) so white
+  stays readable — one ink colour across the solid buttons, as on the accent; the dark mode
+  red takes the dark ink, as the dark-mode accent already did. Green and amber text on light
+  surfaces gets darker with it.
 - **`<html data-theme="dark" data-skin="macos">` lost the macOS skin's radii, control sizes,
   accent and focus ring.** The dark block was `:root[data-theme="dark"]` (0,2,0) and outranked
   the skin's `[data-skin="macos"]` (0,1,0). The tokens now sit on plain `:root`; measured, a

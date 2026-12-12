@@ -84,13 +84,15 @@
   --accent-hover:  light-dark(#1d4ed8, var(--pd-ref-accent-400));
   --accent-active: light-dark(#1e40af, var(--pd-ref-accent-600));
   --accent-ink:    light-dark(#ffffff, #07101f);     /* readable text on an --accent fill */
-  /* text on the status fills (solid status buttons, badges, the danger dialog button). White
-   * on the light-mode green / amber was 2.6:1 / 2.5:1 and on the dark-mode red 3.3:1. */
+  /* text on the status fills (solid status buttons, badges, the danger dialog button). One
+   * ink per mode, like --accent-ink: light mode fills are dark enough for white (green 5.1:1,
+   * amber 4.9:1 — the dark-mode #3fb950 / #d29922 gave white 2.6 / 2.5), dark mode fills are
+   * light and take dark text (white on the dark-mode red was 3.3:1). */
   --danger-ink:  light-dark(#ffffff, #07101f);
-  --success-ink: #07101f;
-  --warning-ink: #07101f;
-  --green: var(--pd-ref-green-500);
-  --amber: var(--pd-ref-amber-500);
+  --success-ink: light-dark(#ffffff, #07101f);
+  --warning-ink: light-dark(#ffffff, #07101f);
+  --green: light-dark(#1a7f37, var(--pd-ref-green-500));
+  --amber: light-dark(#9a6700, var(--pd-ref-amber-500));
   --red:   light-dark(#dc2626, var(--pd-ref-red-500));
   --teal: var(--pd-ref-teal-500);
   --purple: var(--pd-ref-purple-500);

@@ -25,8 +25,8 @@ puredashboard-button {
   --pd-panel-3:   var(--panel-3,  color-mix(in srgb, CanvasText 9%, Canvas));
   --pd-border:    var(--border,   color-mix(in srgb, CanvasText 16%, Canvas));
   --pd-red:       var(--danger,   var(--red, #dc2626));
-  --pd-success:   var(--success,  #16a34a);
-  --pd-warning:   var(--warning,  #d97706);
+  --pd-success:   var(--success,  var(--green, #1a7f37));
+  --pd-warning:   var(--warning,  var(--amber, #9a6700));
   --pd-radius:    var(--radius-control, var(--radius-sm, 8px));
   --pd-focus-ring: var(--focus-ring, 0 0 0 3px color-mix(in srgb, var(--pd-accent) 40%, transparent));
   --pd-weight:    var(--weight-medium, 500);

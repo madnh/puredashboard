@@ -53,8 +53,8 @@ document.body.append(t);
   differs per mode is ONE declaration, `--panel: light-dark(<light>, <dark>)` — never a
   `prefers-color-scheme` block or a second `[data-theme]` block.
 - **Restyling ("make it look like macOS / GitHub", "purple accent", "flat"): read
-  `_theming.md` first.** A theme is one CSS file of tokens; six presets in
-  `LIB/theme/presets/` (`neutral`, `macos`, `windows`, `github`, `material`, `ant`) are
+  `_theming.md` first.** A theme is one CSS file of tokens; seven presets in
+  `LIB/theme/presets/` (`neutral`, `macos`, `windows`, `github`, `material`, `ant`, `bootstrap`) are
   turned on with `<html data-skin="<name>">` and are the examples to start from.
 - Compact density: put `data-density="compact"` on any container.
 - Desktop apps (Tauri/Wails/Electron): opt into the macOS-native look with

@@ -70,5 +70,31 @@ for (const k of KNOBS) {
 const tokensRaw = readFileSync(join(dir, "tokens.css"), "utf8");
 for (const k of KNOBS) ok(tokensRaw.includes(k), `tokens.css's knob list does not mention ${k}`);
 
+// Every app-level token a component reads must be one a theme can set: declared in tokens.css
+// or a knob. A name nobody declares falls to the component's literal every time, so presets
+// and the builder change nothing on screen (button.css read --success / --warning, which no
+// sheet declares, and its success fill ignored every preset's --green). Component-scoped
+// variables (--pd-*, --puredashboard-*) are a component's own API, not a theme token.
+const declared = new Set([...strip(tokensRaw).matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+// Legacy names kept as an optional first choice; each use falls through to a declared token.
+const ALIAS_OK = { "--success": "--green", "--warning": "--amber", "--pb-frame-h": null };
+let reads = 0;
+for (const f of readdirSync(srcDir).filter((f) => f.endsWith(".css"))) {
+  const css = strip(readFileSync(join(srcDir, f), "utf8"));
+  for (const m of css.matchAll(/var\((--[a-z0-9-]+)\s*(,[^;]*)?\)/g)) {
+    const name = m[1];
+    if (name.startsWith("--pd-") || name.startsWith("--puredashboard-")) continue;
+    reads++;
+    if (declared.has(name) || KNOBS.includes(name)) continue;
+    if (name in ALIAS_OK) {
+      const next = ALIAS_OK[name];
+      if (next) ok((m[2] || "").includes(`var(${next}`), `${f}: var(${name}) must fall back to var(${next}, …), not a literal`);
+      continue;
+    }
+    ok(false, `${f}: reads var(${name}), which tokens.css does not declare and is not a knob`);
+  }
+}
+ok(reads > 200, `scanned app-token reads in src/*.css (found ${reads})`);
+
 console.log(`tokens.test.mjs: ${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

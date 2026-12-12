@@ -266,9 +266,9 @@ The theme **follows the OS** (light or dark) and can be **forced** regardless of
 <html data-theme="light"> … </html>   <!-- or data-theme="dark" -->
 ```
 
-**Presets.** Six ready-made looks ship in `theme/presets/` — `neutral` (shadcn/ui zinc),
+**Presets.** Seven ready-made looks ship in `theme/presets/` — `neutral` (shadcn/ui zinc),
 `macos`, `windows` (Fluent 2), `github` (Primer), `material` (Material 3), `ant`
-(Ant Design 5). Link one after the tokens and name it on `<html>`:
+(Ant Design 5), `bootstrap` (Bootstrap 5.3). Link one after the tokens and name it on `<html>`:
 
 ```html
 <html data-skin="github">

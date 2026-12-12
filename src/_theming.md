@@ -34,7 +34,10 @@ properties, so setting them restyles everything at once.
    on `--panel` ≥ 4.5:1; `--accent-ink` on `--accent` ≥ 4.5:1; `--accent` on `--panel` ≥ 3:1;
    `--danger-ink` / `--success-ink` / `--warning-ink` on `--red` / `--green` / `--amber`
    ≥ 4.5:1. Brand colours often fail the ink pair (Apple's `#007aff` with white is 4.0:1,
-   Ant's `#1677ff` 4.1:1): darken the fill one step, or use a dark ink. Write colours you
+   Ant's `#1677ff` 4.1:1): darken the fill one step, or use a dark ink. Prefer ONE ink per
+   mode across accent and status fills (white on all the light-mode fills, say): a dark
+   ink on a mid-tone green next to white on red reads as a mistake. A light fill that
+   cannot carry white (a yellow warning) is the usual exception. Write colours you
    check as hex or `rgb()` inside `light-dark()`; `test/presets.test.mjs` computes these
    ratios for every shipped preset.
 4. **Load order.** `tokens.css` first, then the theme. Same specificity, later wins. (The
@@ -130,6 +133,7 @@ web font from a CDN.
 | `github.css` | Primer | 6px corners, flat, no uppercase labels |
 | `material.css` | Material 3 | tonal surfaces, filled pill fields, 28px dialog corners |
 | `ant.css` | Ant Design 5 | layered overlay shadows; brand blue darkened for 4.5:1 |
+| `bootstrap.css` | Bootstrap 5.3 | 16px body and 38px controls; wide 4px focus glow; yellow warning with dark ink |
 
 Use one: `<html data-skin="github">` + `theme/tokens.css` + `theme/presets/github.css`.
 Names describe a style; the presets are inspired by these systems, not copies or products
