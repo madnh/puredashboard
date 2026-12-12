@@ -110,7 +110,8 @@ multi-line `html\`<el>\n  text\n</el>\`` puts newlines into `textContent` and fa
 
 - **Only `src/` ships.** `test/`, `docs/`, and `tools/` are dev-only; when embedding
   (e.g. Go `//go:embed`), keep them out — names starting with `_` or `.` are skipped by
-  the embed walker. See `docs/USAGE.md`. (`tools/api-reference/` regenerates
+  the embed walker. See `docs/USAGE.md`. (`tools/theme-builder/` is a dev page for making
+  themes — when a token or knob is added, add it to its `schema.js`. `tools/api-reference/` regenerates
   `src/_components.jsonl` — a generator, not a test, so it lives outside `test/`.)
 - **Two docs channels ship inside `src/` for AI agents that CONSUME the library**
   (they travel when someone copies `src/`, but the leading `_` keeps them out of the

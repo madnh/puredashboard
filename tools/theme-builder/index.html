@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The builder runs under the same rules as the library: no inline script. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self'" />
+    <title>PureDashboard — theme builder</title>
+    <link rel="stylesheet" href="../../src/theme/tokens.css" />
+    <link rel="stylesheet" href="../../src/theme/base.css" />
+    <link rel="stylesheet" href="../../src/components.css" />
+    <link rel="stylesheet" href="builder.css" />
+  </head>
+  <body>
+    <puredashboard-layout class="tb">
+      <puredashboard-header class="tb-bar">
+        <strong class="tb-bar__title">Theme builder</strong>
+        <label class="tb-bar__field"><span>Start from</span><puredashboard-select size="sm" id="preset"></puredashboard-select></label>
+        <label class="tb-bar__field"><span>Skin name</span><puredashboard-input size="sm" id="scope" placeholder="none → :root"></puredashboard-input></label>
+        <puredashboard-segmented size="sm" id="mode"></puredashboard-segmented>
+        <puredashboard-segmented size="sm" id="view"></puredashboard-segmented>
+        <span class="tb-bar__spacer"></span>
+        <puredashboard-button size="sm" id="import">Import CSS</puredashboard-button>
+        <puredashboard-copy size="sm" id="link" label="Copy link"></puredashboard-copy>
+        <puredashboard-button size="sm" variant="primary" id="export">Export CSS</puredashboard-button>
+      </puredashboard-header>
+      <puredashboard-layout>
+        <puredashboard-sider width="400" class="tb-side">
+          <tb-panel id="panel"></tb-panel>
+        </puredashboard-sider>
+        <puredashboard-content class="tb-preview">
+          <iframe id="frame" title="Preview"></iframe>
+        </puredashboard-content>
+      </puredashboard-layout>
+    </puredashboard-layout>
+    <script type="module" src="builder.js"></script>
+  </body>
+</html>

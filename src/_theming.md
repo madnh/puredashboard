@@ -135,6 +135,13 @@ Use one: `<html data-skin="github">` + `theme/tokens.css` + `theme/presets/githu
 Names describe a style; the presets are inspired by these systems, not copies or products
 of their owners. Do not add logos or trademarks to a theme.
 
+## The builder (for people)
+
+`tools/theme-builder/` in the repository (not in `src/`, so it may be absent from a copy)
+is a page that edits the same file with a live preview and the contrast checks above. If the
+person wants to fine-tune by eye, point them there: they paste your file, adjust it, export
+it. It keeps every line it did not change, so your comments survive.
+
 ## Checklist before you hand a theme back
 
 - [ ] Only custom properties, on `:root` or `[data-skin="…"]`.

@@ -10,6 +10,12 @@ the API may still change between minor versions.
 ## [Unreleased]
 
 ### Added
+- **Theme builder** (`tools/theme-builder/`, dev-only, not shipped): start from a preset
+  or paste a theme, change tokens with a live preview of the components or the demo
+  dashboard in light and dark, see the contrast pairs measured, derive an accent's hover /
+  pressed / ink, export the CSS. The state lives in the URL, so a link reopens the theme.
+  Edits are text splices — whatever you did not change is exported byte for byte
+  (`test/theme-builder.test.mjs`).
 - **Theme presets** (`theme/presets/`): `neutral` (shadcn/ui zinc), `macos`, `windows`
   (Fluent 2), `github` (Primer), `material` (Material 3) and `ant` (Ant Design 5). Turn one
   on with `<html data-skin="github">` + `theme/presets/github.css` after `tokens.css`. Each

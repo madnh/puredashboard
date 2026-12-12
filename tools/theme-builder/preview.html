@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Theme preview — components</title>
+    <!-- No theme here: the builder adopts the theme being edited into this document. -->
+    <link rel="stylesheet" href="../../src/theme/tokens.css" />
+    <link rel="stylesheet" href="../../src/theme/base.css" />
+    <link rel="stylesheet" href="../../src/components.css" />
+    <link rel="stylesheet" href="preview.css" />
+  </head>
+  <body>
+    <puredashboard-layout class="frame">
+      <puredashboard-header>
+        <strong class="brand">Acme Admin</strong>
+        <span class="spacer"></span>
+        <puredashboard-input size="sm" placeholder="Search…" class="search"></puredashboard-input>
+        <puredashboard-badge count="3"><puredashboard-avatar name="Ada Lovelace" size="sm"></puredashboard-avatar></puredashboard-badge>
+      </puredashboard-header>
+      <puredashboard-layout>
+        <puredashboard-sider width="220">
+          <puredashboard-nav id="nav"></puredashboard-nav>
+        </puredashboard-sider>
+        <puredashboard-content>
+          <div class="page">
+            <puredashboard-breadcrumb id="crumbs"></puredashboard-breadcrumb>
+            <h1>Overview</h1>
+            <p class="muted">Every component reads the same tokens — change one on the left and all of them follow.</p>
+
+            <div class="kpis" id="kpis"></div>
+
+            <puredashboard-alert type="warning" title="Quota warning" message="media-cdn is at 86% of its monthly egress quota." closable></puredashboard-alert>
+
+            <div class="cols">
+              <puredashboard-card title="Buttons">
+                <div class="row">
+                  <puredashboard-button variant="primary">Primary</puredashboard-button>
+                  <puredashboard-button>Default</puredashboard-button>
+                  <puredashboard-button variant="dashed">Dashed</puredashboard-button>
+                  <puredashboard-button variant="text">Text</puredashboard-button>
+                  <puredashboard-button variant="link">Link</puredashboard-button>
+                </div>
+                <div class="row">
+                  <puredashboard-button variant="primary" status="success">Approve</puredashboard-button>
+                  <puredashboard-button variant="primary" status="warning">Pause</puredashboard-button>
+                  <puredashboard-button variant="primary" danger>Delete</puredashboard-button>
+                  <puredashboard-button status="danger">Revoke</puredashboard-button>
+                  <puredashboard-button disabled>Disabled</puredashboard-button>
+                </div>
+                <div class="row">
+                  <puredashboard-tag color="accent">accent</puredashboard-tag>
+                  <puredashboard-tag color="success">healthy</puredashboard-tag>
+                  <puredashboard-tag color="warning">degraded</puredashboard-tag>
+                  <puredashboard-tag color="danger">down</puredashboard-tag>
+                  <puredashboard-tag>default</puredashboard-tag>
+                  <puredashboard-badge standalone count="12" color="accent"></puredashboard-badge>
+                  <puredashboard-badge standalone count="5"></puredashboard-badge>
+                </div>
+                <div class="row">
+                  <puredashboard-button id="open-dialog">Open dialog</puredashboard-button>
+                  <puredashboard-button id="open-menu">Menu ▾</puredashboard-button>
+                  <puredashboard-button id="open-toast">Toast</puredashboard-button>
+                </div>
+              </puredashboard-card>
+
+              <puredashboard-card title="Form">
+                <div class="form">
+                  <label><span>Service name</span><puredashboard-input value="api-gateway"></puredashboard-input></label>
+                  <label><span>Region</span><puredashboard-select id="region"></puredashboard-select></label>
+                  <label><span>Deploy at</span><puredashboard-date></puredashboard-date></label>
+                  <label><span>Invalid</span><puredashboard-input value="no spaces allowed" invalid error="Use letters and dashes"></puredashboard-input></label>
+                  <label class="wide"><span>Notes</span><puredashboard-textarea rows="2" placeholder="Optional"></puredashboard-textarea></label>
+                  <div class="row wide">
+                    <puredashboard-switch checked label="Autoscale"></puredashboard-switch>
+                    <puredashboard-checkbox checked label="Notify on-call"></puredashboard-checkbox>
+                    <puredashboard-segmented id="seg"></puredashboard-segmented>
+                  </div>
+                  <puredashboard-slider class="wide" value="40"></puredashboard-slider>
+                </div>
+              </puredashboard-card>
+            </div>
+
+            <puredashboard-card title="Services">
+              <puredashboard-tabs id="tabs"></puredashboard-tabs>
+              <puredashboard-table id="table"></puredashboard-table>
+            </puredashboard-card>
+
+            <div class="cols">
+              <puredashboard-card title="Capacity">
+                <div class="stack">
+                  <puredashboard-progress value="62" show-info></puredashboard-progress>
+                  <puredashboard-progress value="86" status="error" show-info></puredashboard-progress>
+                  <puredashboard-progress value="100" status="success" show-info></puredashboard-progress>
+                </div>
+              </puredashboard-card>
+              <puredashboard-card title="Notices">
+                <div class="stack">
+                  <puredashboard-alert type="info" message="A maintenance window starts at 02:00 UTC."></puredashboard-alert>
+                  <puredashboard-alert type="success" message="Backups verified."></puredashboard-alert>
+                  <puredashboard-alert type="error" message="billing-cron failed its health check."></puredashboard-alert>
+                </div>
+              </puredashboard-card>
+            </div>
+          </div>
+        </puredashboard-content>
+      </puredashboard-layout>
+    </puredashboard-layout>
+    <script type="module" src="preview.js"></script>
+  </body>
+</html>

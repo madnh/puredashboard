@@ -265,7 +265,8 @@ Every component is **token-driven** — it reads your `--accent`, `--panel`, `--
    `data-theme="dark">`. Override any token from your own CSS to retheme everything at
    once — per-mode colours as `light-dark(<light>, <dark>)`. Six presets (`neutral`,
    `macos`, `windows`, `github`, `material`, `ant`) ship in `theme/presets/`; turn one on with
-   `<html data-skin="github">`. Writing your own (or asking an AI to): `src/_theming.md`. Full details in
+   `<html data-skin="github">`. Writing your own (or asking an AI to): `src/_theming.md`;
+   by hand with a live preview: `tools/theme-builder/` (dev-only, see its README). Full details in
    [USAGE.md → Theming](docs/USAGE.md#theming).
 
 ---
@@ -313,7 +314,7 @@ puredashboard/
 │  ├─ _agents.md         ← guide for AI agents (travels in src/, skipped by go:embed)
 │  └─ _components.jsonl  ← machine-readable API, one line per component
 ├─ test/       ← jsdom tests + demo harnesses (gallery, dashboard, desktop, showcase) — dev-only
-├─ tools/      ← dev-only generators (api-reference → src/_components.jsonl)
+├─ tools/      ← dev-only: api-reference (→ src/_components.jsonl), theme-builder (a page)
 └─ docs/       ← architecture, usage, development, desktop guides + images
 ```
 
