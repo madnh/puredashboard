@@ -17,5 +17,16 @@ export default {
   title: "Data display/Markdown",
   stories: [
     { name: "Basic", render: () => el("puredashboard-markdown", { value: SAMPLE }) },
+    // GH #16: `\|` is a literal pipe in a cell (code spans too); a code span may
+    // cross a soft line break, which renders as a space.
+    { name: "Escaped pipe & multi-line code", render: () => el("puredashboard-markdown", { value: [
+      "| Flag | Meaning |",
+      "|---|---|",
+      "| `a\\|b` | either a or b |",
+      "| x \\| y | plain-text pipe |",
+      "",
+      "Run `make -C",
+      "test` before you ship.",
+    ].join("\n") }) },
   ],
 };

@@ -83,6 +83,72 @@ ok(!!render("---").querySelector("hr"), "--- → hr");
     "table alignment (:--:) → center",
   );
 }
+// GH #16: an escaped pipe `\|` is a literal pipe in the cell, code spans included
+{
+  const ast = parseMarkdown("| a | b |\n|---|---|\n| `x\\|y` | z |\n");
+  const row = ast[0]?.rows?.[0];
+  ok(
+    row?.length === 2 &&
+      JSON.stringify(row[0]) === JSON.stringify([{ type: "code", value: "x|y" }]) &&
+      JSON.stringify(row[1]) === JSON.stringify([{ type: "text", value: "z" }]),
+    `table: \\| in a code span stays in one cell — got ${JSON.stringify(row)}`,
+  );
+  const plain = parseMarkdown("| a | b |\n|---|---|\n| x \\| y | z |")[0]?.rows?.[0];
+  ok(
+    plain?.length === 2 && plain[0][0]?.value === "x | y",
+    `table: \\| in plain text → literal | — got ${JSON.stringify(plain)}`,
+  );
+  const tail = parseMarkdown("| a |\n|---|\n| x \\|")[0]?.rows?.[0];
+  ok(
+    tail?.length === 1 && tail[0][0]?.value === "x |",
+    `table: a trailing \\| is content, not the row's closing pipe — got ${JSON.stringify(tail)}`,
+  );
+  const d = render("| a | b |\n|---|---|\n| `x\\|y` | z |");
+  ok(
+    d.querySelectorAll("tbody td").length === 2 &&
+      d.querySelector("tbody td code")?.textContent === "x|y",
+    "table: rendered row keeps 2 cells, code shows x|y",
+  );
+}
+// GH #16: a code span may cross a soft line break; the line ending becomes a space
+{
+  const ast = parseMarkdown("see `foo,\nbar` end");
+  const got = JSON.stringify(ast[0]?.children);
+  ok(
+    got ===
+      JSON.stringify([
+        { type: "text", value: "see " },
+        { type: "code", value: "foo, bar" },
+        { type: "text", value: " end" },
+      ]),
+    `paragraph: code span across a line break — got ${got}`,
+  );
+  const mixed = JSON.stringify(parseMarkdown("a `b`\nc `d\ne` f\ng")[0]?.children);
+  ok(
+    mixed ===
+      JSON.stringify([
+        { type: "text", value: "a " },
+        { type: "code", value: "b" },
+        { type: "br" },
+        { type: "text", value: "c " },
+        { type: "code", value: "d e" },
+        { type: "text", value: " f" },
+        { type: "br" },
+        { type: "text", value: "g" },
+      ]),
+    `paragraph: one-line spans and soft breaks around a multi-line span — got ${mixed}`,
+  );
+  const lone = JSON.stringify(parseMarkdown("a `b\nc d")[0]?.children);
+  ok(
+    lone ===
+      JSON.stringify([
+        { type: "text", value: "a `b" },
+        { type: "br" },
+        { type: "text", value: "c d" },
+      ]),
+    `paragraph: an unclosed backtick stays literal — got ${lone}`,
+  );
+}
 
 // ============================ XSS safety ====================================
 {

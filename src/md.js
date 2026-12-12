@@ -65,18 +65,45 @@ export function parseInline(str) {
   return out;
 }
 
+// A paragraph's soft line breaks become <br>, but a code span may cross them
+// (GFM): such a span is matched on the joined text first, its line endings turned
+// into spaces; the text around it is parsed line by line as before. Spans that
+// fit on one line are left to parseInline. `[^`]+` stops at the next backtick, so
+// the scan stays linear.
+function parseLines(text, out) {
+  text.split("\n").forEach((ln, i) => { if (i) out.push({ type: "br" }); out.push(...parseInline(ln)); });
+}
 function parseInlineLines(lines) {
+  const s = lines.join("\n");
   const out = [];
-  lines.forEach((ln, i) => { if (i) out.push({ type: "br" }); out.push(...parseInline(ln)); });
+  const re = /`[^`]+`/g;
+  let last = 0, m;
+  while ((m = re.exec(s))) {
+    if (!m[0].includes("\n")) continue;
+    parseLines(s.slice(last, m.index), out);
+    out.push({ type: "code", value: m[0].slice(1, -1).replace(/\n/g, " ") });
+    last = m.index + m[0].length;
+  }
+  parseLines(s.slice(last), out);
   return out;
 }
 
 // ---- block helpers ---------------------------------------------------------
+// Split a table row on its UNESCAPED pipes; `\|` is a literal pipe in the cell,
+// code spans included (GFM example 200), so it becomes `|` before inline parsing.
 function splitRow(line) {
-  let s = line.trim();
-  if (s.startsWith("|")) s = s.slice(1);
-  if (s.endsWith("|")) s = s.slice(0, -1);
-  return s.split("|").map((c) => c.trim());
+  const s = line.trim();
+  const cells = [];
+  let cur = "";
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === "\\" && s[i + 1] === "|") { cur += "|"; i++; }
+    else if (s[i] === "|") { cells.push(cur); cur = ""; }
+    else cur += s[i];
+  }
+  cells.push(cur);
+  if (s.startsWith("|")) cells.shift();
+  if (s.endsWith("|") && !s.endsWith("\\|") && cells.length) cells.pop();
+  return cells.map((c) => c.trim());
 }
 // A table separator line: every cell is dashes with optional alignment colons
 // (handles 1+ columns, unlike a fixed multi-column regex).
