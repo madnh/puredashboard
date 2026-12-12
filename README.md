@@ -263,8 +263,9 @@ Every component is **token-driven** — it reads your `--accent`, `--panel`, `--
 
    Light or dark follows the OS; force a mode with `<html data-theme="light">` /
    `data-theme="dark">`. Override any token from your own CSS to retheme everything at
-   once — per-mode colours as `light-dark(<light>, <dark>)`. Seven presets (`neutral`,
-   `macos`, `windows`, `github`, `material`, `ant`, `bootstrap`) ship in `theme/presets/`; turn one on with
+   once — per-mode colours as `light-dark(<light>, <dark>)`. Fifteen presets (`neutral`,
+   `macos`, `windows`, `github`, `material`, `ant`, `bootstrap`, and the eight shadcn/ui styles
+   `shadcn-vega` … `shadcn-rhea`) ship in `theme/presets/`; turn one on with
    `<html data-skin="github">`. Writing your own (or asking an AI to): `src/_theming.md`;
    by hand with a live preview: `tools/theme-builder/` (dev-only, see its README). Full details in
    [USAGE.md → Theming](docs/USAGE.md#theming).

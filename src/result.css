@@ -61,7 +61,7 @@ puredashboard-result[data-status="500"]     { --pd-result-icon-color: var(--pd-r
   margin: 0;
   color: var(--pd-text);
   font-size: var(--font-size-xl, 18px);
-  font-weight: var(--heading-weight, var(--weight-semibold, 600));
+  font-weight: var(--heading-weight, var(--weight-semibold, 600)); text-transform: var(--heading-transform, none); letter-spacing: var(--heading-tracking, normal);
   line-height: var(--line-tight, 1.25);
 }
 

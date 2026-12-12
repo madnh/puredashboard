@@ -74,7 +74,7 @@ puredashboard-popconfirm { display: contents; }
 .puredashboard-popconfirm__text { min-width: 0; }
 
 .puredashboard-popconfirm__title {
-  font-weight: var(--heading-weight, var(--weight-semibold, 600));
+  font-weight: var(--heading-weight, var(--weight-semibold, 600)); text-transform: var(--heading-transform, none); letter-spacing: var(--heading-tracking, normal);
   line-height: var(--line-tight, 1.25);
   color: var(--pd-popconfirm-text);
 }

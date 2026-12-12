@@ -18,16 +18,17 @@ the API may still change between minor versions.
   (`test/theme-builder.test.mjs`).
 - **Theme presets** (`theme/presets/`): `neutral` (shadcn/ui zinc), `macos`, `windows`
   (Fluent 2), `github` (Primer), `material` (Material 3), `ant` (Ant Design 5) and
-  `bootstrap` (Bootstrap 5.3). Turn one
+  `bootstrap` (Bootstrap 5.3), and the eight shadcn/ui styles — `shadcn-vega`, `shadcn-nova`, `shadcn-maia`, `shadcn-lyra`, `shadcn-mira`, `shadcn-luma`, `shadcn-sera`, `shadcn-rhea`
+  (shape and density from each style's registry CSS, shadcn's neutral base colours). Turn one
   on with `<html data-skin="github">` + `theme/presets/github.css` after `tokens.css`. Each
   is tokens only — no component selector — and reaches 4.5:1 for text, accent ink and
   status ink in light and dark; `test/presets.test.mjs` computes those ratios from the
   token values. Inspired by those design systems; not their products.
-- **23 optional theme knobs** read by the components, so a theme can restyle what used to
+- **27 optional theme knobs** read by the components, so a theme can restyle what used to
   be hard-coded: line weight (`--border-width`, `--separator-width`), corners by role
   (`--radius-control`, `--radius-surface`, `--radius-overlay`), text fields and buttons
   (`--control-bg`, `--control-border`, `--control-border-bottom`, `--control-shadow`,
-  `--button-bg`, `--button-weight`), type (`--heading-weight`, `--heading-tracking`, `--overline-transform`,
+  `--button-bg`, `--button-weight`, `--button-transform`, `--button-tracking`), type (`--heading-weight`, `--heading-tracking`, `--heading-transform`, `--overline-transform`,
   `--overline-tracking`, `--overline-size`), translucent chrome (`--header-bg`,
   `--header-backdrop`, `--sidebar-backdrop`) and ink on status fills (`--danger-ink`,
   `--success-ink`, `--warning-ink`, `--backdrop-color`). They are deliberately NOT declared

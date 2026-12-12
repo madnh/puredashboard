@@ -81,7 +81,7 @@ puredashboard-alert[hidden] { display: none; }
 }
 
 .puredashboard-alert__title {
-  font-weight: var(--heading-weight, var(--weight-semibold, 600));
+  font-weight: var(--heading-weight, var(--weight-semibold, 600)); text-transform: var(--heading-transform, none); letter-spacing: var(--heading-tracking, normal);
 }
 .puredashboard-alert__title + .puredashboard-alert__message {
   margin-top: var(--sp-1, 4px);

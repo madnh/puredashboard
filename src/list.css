@@ -58,7 +58,7 @@ puredashboard-list {
 .puredashboard-list__list--no-split .puredashboard-list__item { border-bottom: none; }
 
 .puredashboard-list__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-.puredashboard-list__title { font-weight: var(--heading-weight, 600); color: var(--pd-text); }
+.puredashboard-list__title { font-weight: var(--heading-weight, 600); text-transform: var(--heading-transform, none); letter-spacing: var(--heading-tracking, normal); color: var(--pd-text); }
 .puredashboard-list__desc { font-size: var(--pd-font-sm); color: var(--pd-muted); }
 .puredashboard-list__extra { flex: none; margin-left: auto; font-size: var(--pd-font-sm); color: var(--pd-faint); white-space: nowrap; }
 

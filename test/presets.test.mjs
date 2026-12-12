@@ -86,7 +86,7 @@ checkContrast("default theme", base);
 
 const dir = join(theme, "presets");
 const files = readdirSync(dir).filter((f) => f.endsWith(".css")).sort();
-const WANT = ["ant", "bootstrap", "github", "macos", "material", "neutral", "windows"];
+const WANT = ["ant", "bootstrap", "github", "shadcn-lyra", "shadcn-luma", "shadcn-maia", "shadcn-mira", "shadcn-nova", "shadcn-rhea", "shadcn-sera", "shadcn-vega", "macos", "material", "neutral", "windows"];
 ok(WANT.every((w) => files.includes(w + ".css")), `all presets present (${files.join(", ")})`);
 
 for (const f of files) {

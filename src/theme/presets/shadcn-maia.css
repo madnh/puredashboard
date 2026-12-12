@@ -1,0 +1,58 @@
+/* PureDashboard preset — shadcn-maia (OPTIONAL). Inspired by the "Maia" style of shadcn/ui
+ * (base colour neutral); not a shadcn product.
+ *
+ *   <html data-skin="shadcn-maia">  +  theme/tokens.css  +  theme/presets/shadcn-maia.css
+ *
+ * Soft and rounded, generous spacing: pill controls on a light fill, 18px cards, deep overlay shadow.
+ * Shape and density follow apps/v4/registry/styles/style-maia.css; the colours are shadcn's
+ * neutral base (oklch converted to hex), the same in all eight shadcn-* presets — swap the
+ * first block for another base colour. Tokens only — see src/_theming.md.
+ */
+[data-skin="shadcn-maia"] {
+  --bg:       light-dark(#ffffff, #0a0a0a);
+  --panel:    light-dark(#ffffff, #171717);
+  --panel-2:  light-dark(#f5f5f5, #262626);
+  --panel-3:  light-dark(#e5e5e5, #404040);
+  --border:   light-dark(#e5e5e5, rgba(255, 255, 255, 0.1));
+  --border-2: light-dark(#d4d4d4, rgba(255, 255, 255, 0.15));
+  --text:     light-dark(#0a0a0a, #fafafa);
+  --muted:    light-dark(#737373, #a1a1a1);
+  --faint:    light-dark(#a1a1a1, #737373);
+
+  --accent:        light-dark(#171717, #e5e5e5);
+  --accent-hover:  light-dark(#262626, #d4d4d4);
+  --accent-active: light-dark(#404040, #a1a1a1);
+  --accent-ink:    light-dark(#fafafa, #171717);
+  --red:   light-dark(#e7000b, #ff6467);
+  --green: light-dark(#15803d, #22c55e);
+  --amber: light-dark(#b45309, #f59e0b);
+  --danger-ink:  light-dark(#ffffff, #0a0a0a);
+  --success-ink: light-dark(#ffffff, #0a0a0a);
+  --warning-ink: light-dark(#ffffff, #0a0a0a);
+
+  --overline-transform: none;
+  --overline-tracking: normal;
+  --overline-size: var(--font-size-sm);
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 26px;
+  --radius-control: 999px;
+  --radius-surface: 18px;
+  --radius-overlay: 18px;
+  --shadow-1: none;
+  --shadow-2: 0 25px 50px -12px light-dark(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.6));
+  --shadow-3: 0 25px 50px -12px light-dark(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.6));
+  --shadow-overlay: 0 25px 50px -12px light-dark(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.6));
+  --control-shadow: none;
+  --control-bg: light-dark(#f7f7f7, rgba(255, 255, 255, 0.045));
+  --button-bg: light-dark(#f7f7f7, rgba(255, 255, 255, 0.045));
+  --focus-color: light-dark(rgba(161, 161, 161, 0.5), rgba(115, 115, 115, 0.5));
+  --ring-width: 3px;
+  --font-size-md: 14px;
+  --control-height-sm: 32px;
+  --control-height-md: 36px;
+  --control-height-lg: 40px;
+  --control-pad-x: 12px;
+  --button-weight: 500;
+  --heading-weight: 500;
+}

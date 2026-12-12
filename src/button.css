@@ -55,6 +55,8 @@ puredashboard-button.puredashboard-button--block { display: flex; width: 100%; }
   font: inherit;
   font-size: var(--font-size-md, 13px);
   font-weight: var(--pd-weight);
+  text-transform: var(--button-transform, none);
+  letter-spacing: var(--button-tracking, normal);
   line-height: var(--line-normal, 1.5);
   color: var(--pd-text);
   background: var(--button-bg, var(--pd-panel-2));

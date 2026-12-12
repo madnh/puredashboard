@@ -91,8 +91,11 @@ Each falls back to what the component did before, so set only what the style nee
 | `--control-shadow` | none | text fields + default/primary buttons |
 | `--button-bg` | `--panel-2` | default button fill |
 | `--button-weight` | 500 (primary: 600) | text weight of every button (Bootstrap: 400) |
+| `--button-transform` | none | `uppercase` for editorial buttons (shadcn Sera) |
+| `--button-tracking` | normal | letter spacing of button text |
 | `--heading-weight` | 600 (h1–h3: bold) | card, dialog, list, alert, result, popconfirm titles |
-| `--heading-tracking` | -0.01em | h1–h3 |
+| `--heading-tracking` | -0.01em (h1–h3), normal (titles) | h1–h3 and the component titles above |
+| `--heading-transform` | none | `uppercase` headings: h1–h3 and the component titles |
 | `--overline-transform` | uppercase (table heads), none (nav, menu labels) | small section labels |
 | `--overline-tracking` | .04em / .02em | same |
 | `--overline-size` | `--font-size-xs` (menu: `-sm`) | same |
@@ -135,6 +138,14 @@ web font from a CDN.
 | `material.css` | Material 3 | tonal surfaces, filled pill fields, 28px dialog corners |
 | `ant.css` | Ant Design 5 | layered overlay shadows; brand blue darkened for 4.5:1 |
 | `bootstrap.css` | Bootstrap 5.3 | 16px body and 38px controls; wide 4px focus glow; yellow warning with dark ink |
+| `shadcn-vega.css` | shadcn/ui Vega | the classic look: 36px controls, 8px / 14px corners, hairlines, shadow-xs |
+| `shadcn-nova.css` | shadcn/ui Nova | compact Vega: 32px controls, no card shadow |
+| `shadcn-maia.css` | shadcn/ui Maia | pill controls on a light fill, 18px cards, deep overlay shadow |
+| `shadcn-lyra.css` | shadcn/ui Lyra | square corners, monospace `--sans`, 1px focus ring |
+| `shadcn-mira.css` | shadcn/ui Mira | dense: 28px controls, 12px text, 2px focus ring |
+| `shadcn-luma.css` | shadcn/ui Luma | borderless filled pills, 26px cards with soft elevation |
+| `shadcn-sera.css` | shadcn/ui Sera | underline-only fields (`--control-border-bottom`), uppercase tracked buttons and titles |
+| `shadcn-rhea.css` | shadcn/ui Rhea | compact Luma: 32px controls, 18px corners |
 
 Use one: `<html data-skin="github">` + `theme/tokens.css` + `theme/presets/github.css`.
 Names describe a style; the presets are inspired by these systems, not copies or products

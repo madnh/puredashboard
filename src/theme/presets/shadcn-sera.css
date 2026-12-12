@@ -1,0 +1,64 @@
+/* PureDashboard preset — shadcn-sera (OPTIONAL). Inspired by the "Sera" style of shadcn/ui
+ * (base colour neutral); not a shadcn product.
+ *
+ *   <html data-skin="shadcn-sera">  +  theme/tokens.css  +  theme/presets/shadcn-sera.css
+ *
+ * Minimal, editorial, typographic: square corners, underline-only fields, uppercase tracked buttons and headings.
+ * Shape and density follow apps/v4/registry/styles/style-sera.css; the colours are shadcn's
+ * neutral base (oklch converted to hex), the same in all eight shadcn-* presets — swap the
+ * first block for another base colour. Tokens only — see src/_theming.md.
+ */
+[data-skin="shadcn-sera"] {
+  --bg:       light-dark(#ffffff, #0a0a0a);
+  --panel:    light-dark(#ffffff, #171717);
+  --panel-2:  light-dark(#f5f5f5, #262626);
+  --panel-3:  light-dark(#e5e5e5, #404040);
+  --border:   light-dark(#e5e5e5, rgba(255, 255, 255, 0.1));
+  --border-2: light-dark(#d4d4d4, rgba(255, 255, 255, 0.15));
+  --text:     light-dark(#0a0a0a, #fafafa);
+  --muted:    light-dark(#737373, #a1a1a1);
+  --faint:    light-dark(#a1a1a1, #737373);
+
+  --accent:        light-dark(#171717, #e5e5e5);
+  --accent-hover:  light-dark(#262626, #d4d4d4);
+  --accent-active: light-dark(#404040, #a1a1a1);
+  --accent-ink:    light-dark(#fafafa, #171717);
+  --red:   light-dark(#e7000b, #ff6467);
+  --green: light-dark(#15803d, #22c55e);
+  --amber: light-dark(#b45309, #f59e0b);
+  --danger-ink:  light-dark(#ffffff, #0a0a0a);
+  --success-ink: light-dark(#ffffff, #0a0a0a);
+  --warning-ink: light-dark(#ffffff, #0a0a0a);
+
+  --overline-transform: uppercase;
+  --overline-tracking: 0.05em;
+  --overline-size: var(--font-size-xs);
+  --radius-sm: 0;
+  --radius: 0;
+  --radius-lg: 0;
+  --radius-control: 0;
+  --radius-surface: 0;
+  --radius-overlay: 0;
+  --shadow-1: 0 1px 3px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4)), 0 1px 2px -1px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
+  --shadow-2: 0 4px 6px -1px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4)), 0 2px 4px -2px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
+  --shadow-3: 0 4px 6px -1px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4)), 0 2px 4px -2px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
+  --shadow-overlay: 0 4px 6px -1px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4)), 0 2px 4px -2px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
+  --control-shadow: none;
+  --control-bg: transparent;
+  --control-border: transparent;
+  --control-border-bottom: light-dark(#e5e5e5, rgba(255, 255, 255, 0.15));
+  --button-bg: var(--panel-2);
+  --focus-color: light-dark(rgba(161, 161, 161, 0.3), rgba(115, 115, 115, 0.3));
+  --ring-width: 2px;
+  --font-size-md: 14px;
+  --control-height-sm: 36px;
+  --control-height-md: 40px;
+  --control-height-lg: 44px;
+  --control-pad-x: 16px;
+  --button-weight: 600;
+  --button-transform: uppercase;
+  --button-tracking: 0.1em;
+  --heading-weight: 600;
+  --heading-transform: uppercase;
+  --heading-tracking: 0.05em;
+}

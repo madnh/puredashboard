@@ -206,8 +206,11 @@
  *                --control-shadow      none              fields + default/primary buttons
  *                --button-bg           var(--panel-2)    default button fill
  *                --button-weight       500 (primary 600) every button's text weight
+ *                --button-transform    none              every button's text-transform
+ *                --button-tracking     normal            every button's letter-spacing
  *   Type         --heading-weight      600 (bold for h1–h3)  titles of card, dialog, …
- *                --heading-tracking    -0.01em           h1–h3
+ *                --heading-tracking    -0.01em h1–h3, normal titles
+ *                --heading-transform   none              h1–h3 + component titles
  *                --overline-transform  uppercase in table heads, none in nav/menu labels
  *                --overline-tracking   .04em table, .02em nav/menu
  *                --overline-size       --font-size-xs (menu: --font-size-sm)
