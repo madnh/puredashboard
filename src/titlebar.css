@@ -121,8 +121,7 @@ puredashboard-titlebar textarea {
 }
 .puredashboard-titlebar__control:hover { background: var(--pd-titlebar-hover); color: var(--pd-titlebar-text); }
 .puredashboard-titlebar__control:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring, 0 0 0 3px color-mix(in srgb, var(--accent, #3b82f6) 40%, transparent));
+  box-shadow: var(--focus-ring, 0 0 0 3px color-mix(in srgb, var(--accent, #3b82f6) 40%, transparent)); outline: var(--ring-width, 3px) solid transparent;
   outline-offset: -3px;
 }
 .puredashboard-titlebar__control-icon { display: inline-flex; }

@@ -60,7 +60,7 @@ puredashboard-select {
 .puredashboard-select__field:invalid,
 .puredashboard-select__field:has(option[value=""]:checked) { color: var(--pd-muted); }
 .puredashboard-select__field:hover:not(:disabled) { border-color: var(--pd-border-2); }
-.puredashboard-select__field:focus { border-color: var(--pd-accent); box-shadow: var(--pd-focus-ring); }
+.puredashboard-select__field:focus { border-color: var(--pd-accent); box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; }
 .puredashboard-select__field:disabled { opacity: var(--pd-disabled-opacity); cursor: not-allowed; }
 /* render the option list in the component's own colours (native list where supported) */
 .puredashboard-select__option { color: var(--pd-text); background: var(--pd-panel); }

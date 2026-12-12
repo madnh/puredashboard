@@ -45,7 +45,7 @@ puredashboard-color {
   cursor: pointer;
   transition: box-shadow var(--pd-duration) var(--pd-ease), border-color var(--pd-duration) var(--pd-ease);
 }
-.puredashboard-color__swatch:focus-visible { border-color: var(--pd-accent); box-shadow: var(--pd-focus-ring); }
+.puredashboard-color__swatch:focus-visible { border-color: var(--pd-accent); box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; }
 .puredashboard-color__swatch:disabled { opacity: var(--pd-disabled-opacity); cursor: not-allowed; }
 
 /* strip the UA colour-well chrome so the whole control is the colour fill inside

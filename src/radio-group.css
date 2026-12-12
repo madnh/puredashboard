@@ -64,7 +64,7 @@ puredashboard-radio-group {
 /* focus ring on the roving-tabindex option (the a11y focus target) */
 .puredashboard-radio-group__option:focus-visible .puredashboard-radio-group__dot {
   border-color: var(--pd-accent);
-  box-shadow: var(--pd-focus-ring);
+  box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent;
 }
 
 /* checked — accent fill + inner dot via border trick */

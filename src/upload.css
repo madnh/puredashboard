@@ -24,7 +24,7 @@ puredashboard-upload {
   padding: 22px 18px; border: 1.5px dashed var(--pd-border-2); border-radius: var(--pd-radius); cursor: pointer;
   background: var(--pd-panel-2); color: var(--pd-muted); transition: border-color .12s, background .12s; }
 .puredashboard-upload__zone:hover { border-color: var(--pd-accent); }
-.puredashboard-upload__zone:focus-within { outline: 2px solid var(--pd-accent); outline-offset: 2px; }
+.puredashboard-upload__zone:focus-within { outline: var(--ring-width, 2px) solid var(--focus-color, var(--pd-accent)); outline-offset: 2px; }
 .puredashboard-upload__zone--over { border-color: var(--pd-accent); background: color-mix(in srgb, var(--pd-accent) 12%, transparent); color: var(--pd-text); }
 /* the input overlays the whole zone (transparent, on top) so a click anywhere on the
    zone IS a click on the file input → the OS dialog opens natively. No JS .click() and

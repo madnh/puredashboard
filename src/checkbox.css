@@ -50,7 +50,7 @@ puredashboard-checkbox {
   cursor: pointer;
   transition: box-shadow var(--pd-duration) var(--pd-ease);
 }
-.puredashboard-checkbox__box:focus-visible { outline: none; box-shadow: var(--pd-focus-ring); }
+.puredashboard-checkbox__box:focus-visible { box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; }
 .puredashboard-checkbox__box:disabled { cursor: not-allowed; }
 
 /* disabled — dim the whole control (native box + author text) */

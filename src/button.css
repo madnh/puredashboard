@@ -70,7 +70,7 @@ puredashboard-button.puredashboard-button--block { display: flex; width: 100%; }
 }
 .puredashboard-button__el:hover { background: var(--pd-panel-3); }
 .puredashboard-button__el:active { transform: translateY(1px); }
-.puredashboard-button__el:focus-visible { outline: none; box-shadow: var(--pd-focus-ring); }
+.puredashboard-button__el:focus-visible { box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; }
 
 /* the label never wraps mid-flow; it truncates when the button is width-limited */
 .puredashboard-button__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -71,8 +71,7 @@ puredashboard-splitter[vertical] .puredashboard-splitter__gutter { cursor: row-r
 }
 
 .puredashboard-splitter__gutter:focus-visible {
-  outline: none;
-  box-shadow: var(--pd-focus-ring);
+  box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent;
   z-index: 1;                        /* let the ring sit above the adjacent panels */
 }
 

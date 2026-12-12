@@ -57,8 +57,7 @@ puredashboard-breadcrumb {
 }
 .puredashboard-breadcrumb__link:hover { color: var(--pd-text); text-decoration: underline; }
 .puredashboard-breadcrumb__link:focus-visible {
-  outline: none;
-  box-shadow: var(--pd-focus-ring);
+  box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent;
 }
 
 /* current page + non-linked text — no interaction, current is emphasised */

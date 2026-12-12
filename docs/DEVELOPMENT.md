@@ -103,6 +103,11 @@ component** — they're what keep the library coherent, safe, and dependency-fre
      component's own stylesheet root (e.g. `--pd-table-*`, `--pd-dialog-*`), each with
      the fallback chain above. Never add component tokens to `tokens.css`.
 - **Reuse the shared semantic tokens.** Use `--focus-ring` for focus outlines,
+  always as `box-shadow: var(--focus-ring); outline: var(--ring-width, 3px) solid
+  transparent;` — `--focus-ring` is a box-shadow value (never put it in `outline`, which
+  then computes to `none`), and the transparent outline is what forced-colors mode paints
+  once it drops the shadow. A ring that must sit INSIDE a clipping panel is an outline in
+  `--focus-color` with a negative `outline-offset`. `test/focus-ring.test.mjs` enforces both.
   `--control-height-md` for input/button height, `--duration-fast var(--ease-standard)`
   for transitions, `--danger-bg`/`--danger-border` for destructive affordances,
   `--shadow-*` for elevation — so every component is consistent and re-themes at once.

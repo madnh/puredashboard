@@ -70,4 +70,4 @@ puredashboard-qr {
   transition: background var(--pd-duration) var(--pd-ease);
 }
 .puredashboard-qr__btn:hover { background: var(--pd-panel-2); }
-.puredashboard-qr__btn:focus-visible { outline: none; box-shadow: var(--pd-focus-ring); }
+.puredashboard-qr__btn:focus-visible { box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; }

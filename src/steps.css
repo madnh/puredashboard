@@ -123,7 +123,7 @@ puredashboard-steps {
 .puredashboard-steps__list--horizontal .puredashboard-steps__step { flex-direction: column; }
 /* only buttons are interactive — upcoming spans must never look clickable */
 button.puredashboard-steps__step { cursor: pointer; }
-button.puredashboard-steps__step:focus-visible { outline: none; box-shadow: var(--pd-focus-ring); }
+button.puredashboard-steps__step:focus-visible { box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; }
 
 /* ── number / check bubble ── */
 .puredashboard-steps__bubble {

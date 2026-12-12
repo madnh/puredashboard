@@ -73,7 +73,7 @@ puredashboard-pagination[hidden] { display: none; }
   background: var(--pd-panel-3);
   border-color: var(--pd-accent);
 }
-.puredashboard-pagination__btn:focus-visible { border-color: var(--pd-accent); box-shadow: var(--pd-focus-ring); }
+.puredashboard-pagination__btn:focus-visible { border-color: var(--pd-accent); box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; }
 .puredashboard-pagination__btn:disabled { opacity: var(--pd-disabled-opacity); cursor: not-allowed; }
 
 /* current page — visually active, non-interactive affordance */

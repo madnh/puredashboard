@@ -34,7 +34,8 @@
   --accent-hover: #369bff;
   --accent-active: #0060df;
   --accent-ink: #ffffff;
-  --focus-ring: 0 0 0 3.5px color-mix(in srgb, var(--accent) 35%, transparent);
+  --ring-width: 3.5px;
+  --focus-color: color-mix(in srgb, var(--accent) 35%, transparent);
 
   /* vibrancy surface: semi-transparent panel + a blur/saturate backdrop */
   --pd-vibrancy: color-mix(in srgb, var(--panel) 68%, transparent);

@@ -41,7 +41,8 @@ puredashboard-menubar { display: block; }
 .puredashboard-menubar__bar--vertical .puredashboard-menubar__trigger { justify-content: flex-start; }
 .puredashboard-menubar__trigger:hover,
 .puredashboard-menubar__trigger--open { background: var(--pd-menubar-panel-2); }
-.puredashboard-menubar__trigger:focus-visible { outline: var(--focus-ring, 2px solid Highlight); outline-offset: -2px; }
+/* inset outline (the bar clips overflow); shares --focus-color with the box-shadow --focus-ring */
+.puredashboard-menubar__trigger:focus-visible { outline: var(--ring-width, 2px) solid var(--focus-color, Highlight); outline-offset: calc(-1 * var(--ring-width, 2px)); }
 .puredashboard-menubar__trigger--disabled { opacity: var(--disabled-opacity, .45); cursor: default; }
 .puredashboard-menubar__trigger--disabled:hover { background: none; }
 

@@ -46,7 +46,7 @@ puredashboard-copy {
   transition: background var(--pd-duration) var(--pd-ease), color var(--pd-duration) var(--pd-ease), border-color var(--pd-duration) var(--pd-ease);
 }
 .puredashboard-copy__btn:hover { background: var(--pd-panel-2); }
-.puredashboard-copy__btn:focus-visible { outline: none; box-shadow: var(--pd-focus-ring); }
+.puredashboard-copy__btn:focus-visible { box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; }
 
 /* feedback states — the icon already swapped (check / cross); the colour reinforces it */
 .puredashboard-copy__btn--copied {

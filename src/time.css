@@ -43,7 +43,7 @@ puredashboard-time {
   transition: border-color var(--pd-duration) var(--pd-ease), box-shadow var(--pd-duration) var(--pd-ease);
 }
 .puredashboard-time__field:hover:not(:disabled):not([readonly]) { border-color: var(--pd-border-2); }
-.puredashboard-time__field:focus { border-color: var(--pd-accent); box-shadow: var(--pd-focus-ring); }
+.puredashboard-time__field:focus { border-color: var(--pd-accent); box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; }
 .puredashboard-time__field:disabled { opacity: var(--pd-disabled-opacity); cursor: not-allowed; }
 
 /* the native picker indicator (clock button) inherits the current text colour */

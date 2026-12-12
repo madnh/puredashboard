@@ -84,8 +84,7 @@ puredashboard-collapse[hidden] { display: none; }
 
 /* focus ring — a11y state = style hook; only show it for keyboard focus */
 .puredashboard-collapse__header:focus-visible {
-  outline: none;
-  box-shadow: var(--pd-focus-ring);
+  box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent;
 }
 
 .puredashboard-collapse__item--disabled .puredashboard-collapse__header,

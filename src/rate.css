@@ -44,7 +44,7 @@ puredashboard-rate {
   font-size: var(--pd-rate-size);
   line-height: 1;
 }
-.puredashboard-rate__slider:focus-visible { box-shadow: var(--pd-focus-ring); }
+.puredashboard-rate__slider:focus-visible { box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; }
 
 .puredashboard-rate__slider[aria-disabled="true"] {
   cursor: not-allowed;

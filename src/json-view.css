@@ -145,8 +145,7 @@ puredashboard-json-view[data-mode="one-dark"] {
   background: color-mix(in srgb, var(--pd-json-view-text) 6%, transparent);
 }
 .puredashboard-json-view__toggle:focus-visible {
-  outline: none;
-  box-shadow: var(--pd-focus-ring);
+  box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent;
 }
 
 .puredashboard-json-view__chevron-wrap {
@@ -211,8 +210,7 @@ puredashboard-json-view[data-mode="one-dark"] {
 }
 .puredashboard-json-view__copy:hover { color: var(--pd-json-view-accent, var(--pd-accent)); }
 .puredashboard-json-view__copy:focus-visible {
-  outline: none;
-  box-shadow: var(--pd-focus-ring);
+  box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent;
 }
 
 /* icon swap: copy by default, check (green) once copied */

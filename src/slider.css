@@ -105,8 +105,8 @@ puredashboard-slider {
 }
 
 /* Focus ring on the thumb (the focusable target). */
-.puredashboard-slider__field:focus-visible::-webkit-slider-thumb { box-shadow: var(--pd-focus-ring); }
-.puredashboard-slider__field:focus-visible::-moz-range-thumb { box-shadow: var(--pd-focus-ring); }
+.puredashboard-slider__field:focus-visible::-webkit-slider-thumb { box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; }
+.puredashboard-slider__field:focus-visible::-moz-range-thumb { box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; }
 
 /* ── Value bubble ──────────────────────────────────────────────────────────
  * Non-interactive read-out of the current value (a11y-redundant with the native

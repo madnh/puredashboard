@@ -49,7 +49,7 @@ puredashboard-date {
   transition: border-color var(--pd-duration) var(--pd-ease), box-shadow var(--pd-duration) var(--pd-ease);
 }
 .puredashboard-date__field:hover:not(:disabled):not([readonly]) { border-color: var(--pd-border-2); }
-.puredashboard-date__field:focus { border-color: var(--pd-accent); box-shadow: var(--pd-focus-ring); }
+.puredashboard-date__field:focus { border-color: var(--pd-accent); box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; }
 .puredashboard-date__field:disabled { opacity: var(--pd-disabled-opacity); cursor: not-allowed; }
 
 /* Style the native calendar-picker indicator (the little calendar button) while

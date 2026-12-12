@@ -39,7 +39,7 @@ puredashboard-number {
   transition: border-color var(--pd-duration) var(--pd-ease), box-shadow var(--pd-duration) var(--pd-ease);
 }
 .puredashboard-number__control:hover { border-color: var(--pd-border-2); }
-.puredashboard-number__control:focus-within { border-color: var(--pd-accent); box-shadow: var(--pd-focus-ring); }
+.puredashboard-number__control:focus-within { border-color: var(--pd-accent); box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; }
 
 /* scoped under __control (two classes) so it beats the optional theme's
  * `input[type=number]` rule (type+attr = higher specificity than one class),

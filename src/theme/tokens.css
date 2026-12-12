@@ -95,7 +95,11 @@
 
   /* focus ring — one token every control shares for a consistent a11y outline */
   --ring-width: 3px;
-  --focus-ring: 0 0 0 var(--ring-width) color-mix(in srgb, var(--accent) 40%, transparent);
+  /* the ring colour on its own, for the few rings drawn as an outline (inset in a clipping
+   * panel: menu items, menubar). Override it, or --ring-width, and --focus-ring follows —
+   * on the SAME element only: --focus-ring is resolved where it is declared (:root). */
+  --focus-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  --focus-ring: 0 0 0 var(--ring-width) var(--focus-color);
 
   /* shape */
   --radius-sm: 8px;

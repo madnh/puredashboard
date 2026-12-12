@@ -100,7 +100,7 @@ puredashboard-segmented.puredashboard-segmented--block { display: block; }
 
 /* focus ring on the roving-tabindex segment (the a11y focus target) */
 .puredashboard-segmented__segment:focus-visible {
-  box-shadow: var(--pd-focus-ring);
+  box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent;
 }
 
 .puredashboard-segmented__segment--disabled {

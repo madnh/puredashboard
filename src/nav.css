@@ -81,8 +81,7 @@ puredashboard-nav {
 .puredashboard-nav__heading--toggle { cursor: pointer; }
 .puredashboard-nav__heading--toggle:hover { color: var(--pd-text); background: var(--pd-panel-2); }
 .puredashboard-nav__heading--toggle:focus-visible {
-  outline: none;
-  box-shadow: var(--pd-focus-ring);
+  box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent;
 }
 .puredashboard-nav__heading--open .puredashboard-nav__toggle { transform: rotate(90deg); }
 
@@ -108,8 +107,7 @@ puredashboard-nav {
 }
 .puredashboard-nav__link:hover { background: var(--pd-panel-2); }
 .puredashboard-nav__link:focus-visible {
-  outline: none;
-  box-shadow: var(--pd-focus-ring);
+  box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent;
 }
 /* A row with an action keeps its text clear of the button. */
 .puredashboard-nav__item--has-action > .puredashboard-nav__link { padding-inline-end: calc(var(--sp-3, 12px) + 28px); }
@@ -139,7 +137,7 @@ puredashboard-nav[subtle] .puredashboard-nav__link[aria-current="page"]:hover {
 }
 puredashboard-nav[subtle] .puredashboard-nav__link--active:focus-visible,
 puredashboard-nav[subtle] .puredashboard-nav__link[aria-current="page"]:focus-visible {
-  box-shadow: inset 3px 0 0 var(--pd-accent), var(--pd-focus-ring);
+  box-shadow: inset 3px 0 0 var(--pd-accent), var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent;
 }
 puredashboard-nav[subtle] .puredashboard-nav__link--active .puredashboard-nav__icon { color: var(--pd-accent); }
 
@@ -219,7 +217,7 @@ puredashboard-nav[subtle] .puredashboard-nav__link--active .puredashboard-nav__b
 .puredashboard-nav__action svg { width: var(--pd-nav-icon-size); height: var(--pd-nav-icon-size); }
 .puredashboard-nav__action-fallback { font-weight: var(--weight-semibold, 600); line-height: 1; }
 .puredashboard-nav__action:hover { color: var(--pd-text); background: var(--pd-panel-3); }
-.puredashboard-nav__action:focus-visible { outline: none; box-shadow: var(--pd-focus-ring); opacity: 1; }
+.puredashboard-nav__action:focus-visible { box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; opacity: 1; }
 /* Revealed on hover / keyboard focus anywhere in the row, and always on the active row. */
 .puredashboard-nav__item:hover > .puredashboard-nav__action,
 .puredashboard-nav__item:focus-within > .puredashboard-nav__action,

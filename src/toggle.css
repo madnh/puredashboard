@@ -42,7 +42,7 @@ puredashboard-toggle {
   transition: background var(--pd-duration) var(--pd-ease), color var(--pd-duration) var(--pd-ease), border-color var(--pd-duration) var(--pd-ease);
 }
 .puredashboard-toggle__btn:hover { background: var(--pd-panel-2); }
-.puredashboard-toggle__btn:focus-visible { outline: var(--focus-ring, 2px solid var(--pd-accent)); outline-offset: 2px; }
+.puredashboard-toggle__btn:focus-visible { box-shadow: var(--focus-ring, 0 0 0 3px color-mix(in srgb, var(--pd-accent) 40%, transparent)); outline: var(--ring-width, 3px) solid transparent; }
 
 /* pressed = ON. Tinted surface + accent text so the state is obvious without colour
  * alone carrying it (the button also reports aria-pressed). */

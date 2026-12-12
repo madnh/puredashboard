@@ -42,7 +42,7 @@ puredashboard-input {
 }
 .puredashboard-input__field::placeholder { color: var(--pd-muted); }
 .puredashboard-input__field:hover:not(:disabled):not([readonly]) { border-color: var(--pd-border-2); }
-.puredashboard-input__field:focus { border-color: var(--pd-accent); box-shadow: var(--pd-focus-ring); }
+.puredashboard-input__field:focus { border-color: var(--pd-accent); box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; }
 .puredashboard-input__field:disabled { opacity: var(--pd-disabled-opacity); cursor: not-allowed; }
 
 /* invalid — driven by the aria-invalid state the component sets (a11y hook = style hook) */

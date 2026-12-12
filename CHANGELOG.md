@@ -9,6 +9,24 @@ the API may still change between minor versions.
 
 ## [Unreleased]
 
+### Added
+- **`--focus-color` token** (`theme/tokens.css`): the focus-ring colour on its own.
+  `--focus-ring` is now `0 0 0 var(--ring-width) var(--focus-color)`, so a theme changes the
+  ring by setting the colour and/or `--ring-width`; the few rings drawn as an inset outline
+  (menu items, menubar) use the same colour. Same resolved value as before.
+
+### Fixed
+- **Menu items, menubar triggers and toggles lost their focus ring whenever the theme was
+  loaded** (`menu.css`, `menubar.css`, `toggle.css`). They set `outline: var(--focus-ring, …)`,
+  but `--focus-ring` is a box-shadow value, so with `tokens.css` the outline was invalid and
+  computed to `none` (measured in Chrome); menubar and toggle then had no focus indicator at
+  all. They now draw a real outline (inset, in `--focus-color`) or the shared box-shadow ring.
+- **Focus rings survive forced-colors mode** (Windows High Contrast). Every ring drawn with
+  `box-shadow` — which forced colours drop — now also sets a transparent outline, which the
+  browser paints in a system colour when colours are forced (measured in Chrome with
+  `--force-high-contrast`). The upload drop zone's ring follows `--focus-color` /
+  `--ring-width` instead of a hard-coded 2px accent. `test/focus-ring.test.mjs` keeps both.
+
 ## [0.7.0] - 2026-12-12
 
 ### Changed

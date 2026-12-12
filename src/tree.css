@@ -63,8 +63,7 @@ puredashboard-tree {
 /* Focus ring goes on the focusable treeitem (the roving-tabindex owner). */
 .puredashboard-tree__item:focus { outline: none; }
 .puredashboard-tree__item:focus-visible .puredashboard-tree__row {
-  outline: none;
-  box-shadow: var(--pd-focus-ring);
+  box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent;
 }
 
 /* Selected item — the a11y state (aria-selected) doubles as the style hook. */

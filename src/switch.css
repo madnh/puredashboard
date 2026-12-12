@@ -94,7 +94,7 @@ puredashboard-switch {
 }
 
 /* focus — reuse the shared ring token (a11y hook drives the visible outline) */
-.puredashboard-switch__input:focus-visible ~ .puredashboard-switch__track { box-shadow: var(--pd-focus-ring); }
+.puredashboard-switch__input:focus-visible ~ .puredashboard-switch__track { box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent; }
 
 /* invalid — driven by the aria-invalid state the component sets (a11y hook = style hook) */
 .puredashboard-switch__input[aria-invalid="true"] ~ .puredashboard-switch__track { border-color: var(--pd-red); }

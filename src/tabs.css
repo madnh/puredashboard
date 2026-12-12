@@ -71,8 +71,7 @@ a.puredashboard-tabs__tab { display: inline-block; text-decoration: none; }
 
 /* focus ring — a11y state = style hook; only show it for keyboard focus */
 .puredashboard-tabs__tab:focus-visible {
-  outline: none;
-  box-shadow: var(--pd-focus-ring);
+  box-shadow: var(--pd-focus-ring); outline: var(--ring-width, 3px) solid transparent;
 }
 
 .puredashboard-tabs__tab--disabled,

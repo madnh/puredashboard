@@ -189,8 +189,7 @@ puredashboard-sider[collapsed] .puredashboard-sider__expanded-only { display: no
   color: var(--pd-sider-text);
 }
 .puredashboard-sider__trigger:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring, 0 0 0 3px color-mix(in srgb, Highlight 40%, transparent));
+  box-shadow: var(--focus-ring, 0 0 0 3px color-mix(in srgb, Highlight 40%, transparent)); outline: var(--ring-width, 3px) solid transparent;
 }
 
 /* trigger="button": a small centred icon button instead of the full-width strip — the
