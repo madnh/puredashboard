@@ -20,7 +20,9 @@
       .card > h3 { margin: 0 0 12px; font-size: 15px; }
       .row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
       form.settings { display: grid; gap: 18px; max-width: 620px; }
-      form.settings label > span { display: block; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+      /* the field caption only — a bare `label > span` also matched the text inside the checkbox,
+       * switch and radio labels (muted, block, 6px under), pushing it above the box. */
+      form.settings .field-label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
       .field-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
       @media (max-width: 640px) { .field-2 { grid-template-columns: 1fr; } }
     </style>
@@ -187,7 +189,7 @@
       function settings(outlet) {
         const form = h("puredashboard-form");
         const f = h("form", { className: "settings" });
-        const field = (labelText, node) => h("label", {}, [h("span", { textContent: labelText }), node]);
+        const field = (labelText, node) => h("label", {}, [h("span", { className: "field-label", textContent: labelText }), node]);
 
         f.append(
           field("Service name", h("puredashboard-input", { value: "api-gateway", required: true })),
