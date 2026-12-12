@@ -82,8 +82,11 @@
             </div>
 
             <puredashboard-card title="Services">
-              <puredashboard-tabs id="tabs"></puredashboard-tabs>
-              <puredashboard-table id="table"></puredashboard-table>
+              <!-- components carry no outer margin: the page spaces the tab strip from its panel -->
+              <div class="tabbed">
+                <puredashboard-tabs id="tabs"></puredashboard-tabs>
+                <puredashboard-table id="table"></puredashboard-table>
+              </div>
             </puredashboard-card>
 
             <div class="cols">

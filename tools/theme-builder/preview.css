@@ -13,6 +13,7 @@ body { background: var(--bg); color: var(--text); font: var(--font-size-md) / va
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .row + .row { margin-top: 12px; }
 .stack { display: grid; gap: 10px; }
+.tabbed { display: grid; gap: var(--sp-4, 16px); }
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .form label > span { display: block; margin-bottom: 4px; color: var(--muted); font-size: var(--font-size-sm); }
 .form .wide { grid-column: 1 / -1; }

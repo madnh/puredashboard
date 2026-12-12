@@ -512,7 +512,7 @@ Each record: `tag`, `extends`, `summary`, `props[]{name,type,default,desc}`,
 ### Navigation
 | Tag | Key props | Events | Notes |
 |---|---|---|---|
-| `puredashboard-tabs` | `tabs`([{id,label,disabled,panelId,href}]), `value` | `tabchange`{value} | APG tabs; toggles `panelId` elements; with `href` on the tabs = link mode: `<nav>` of real `<a>`, `value` = current page (`aria-current`; attr `follow-route` sets it from the router), no panels/keyboard/`tabchange`; `disabled`/no-`href` tab = non-link span |
+| `puredashboard-tabs` | `tabs`([{id,label,disabled,panelId,href}]), `value` | `tabchange`{value} | APG tabs; toggles `panelId` elements; with `href` on the tabs = link mode: `<nav>` of real `<a>`, `value` = current page (`aria-current`; attr `follow-route` sets it from the router), no panels/keyboard/`tabchange`; `disabled`/no-`href` tab = non-link span. Renders the tab strip only, with no outer margin: put the gap between it and the panel yourself (e.g. a grid with `gap: var(--sp-4)`) |
 | `puredashboard-breadcrumb` | `items`([{label,href}]), `maxItems` | — | last = current; real `<a>` |
 | `puredashboard-pagination` | `page`, `total`+`pageSize` \| `pageCount`, `siblingCount`, `hasMore` | `pagechange`{page,direction} | windowed + ellipsis; `hasMore` = cursor/keyset paging (`pageCount` reached so far, one more offered); placed right after a `<puredashboard-table>` (table pager off) it sits 10px below like the built-in pager; `hidden` attr hides it |
 | `puredashboard-steps` | `steps`, `current`(0-based), `vertical`, `clickable` | `stepchange`{index} | |
