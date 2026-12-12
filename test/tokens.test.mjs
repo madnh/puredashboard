@@ -48,7 +48,7 @@ for (const t of ["--bg", "--panel", "--panel-2", "--panel-3", "--border", "--bor
 // every use carries a fallback, so an unset knob leaves the component as it was.
 const KNOBS = ["--border-width", "--separator-width", "--radius-control", "--radius-surface",
   "--radius-overlay", "--control-bg", "--control-border", "--control-border-bottom",
-  "--control-shadow", "--button-bg", "--heading-weight", "--heading-tracking",
+  "--control-shadow", "--button-bg", "--button-weight", "--heading-weight", "--heading-tracking",
   "--overline-transform", "--overline-tracking", "--overline-size", "--header-bg",
   "--header-backdrop", "--sidebar-backdrop", "--danger-ink", "--success-ink", "--warning-ink",
   "--backdrop-color"];

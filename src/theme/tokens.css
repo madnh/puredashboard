@@ -205,6 +205,7 @@
  *                --control-border-bottom  var(--control-border)  a stronger bottom edge
  *                --control-shadow      none              fields + default/primary buttons
  *                --button-bg           var(--panel-2)    default button fill
+ *                --button-weight       500 (primary 600) every button's text weight
  *   Type         --heading-weight      600 (bold for h1–h3)  titles of card, dialog, …
  *                --heading-tracking    -0.01em           h1–h3
  *                --overline-transform  uppercase in table heads, none in nav/menu labels

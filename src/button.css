@@ -29,7 +29,7 @@ puredashboard-button {
   --pd-warning:   var(--warning,  var(--amber, #9a6700));
   --pd-radius:    var(--radius-control, var(--radius-sm, 8px));
   --pd-focus-ring: var(--focus-ring, 0 0 0 3px color-mix(in srgb, var(--pd-accent) 40%, transparent));
-  --pd-weight:    var(--weight-medium, 500);
+  --pd-weight:    var(--button-weight, var(--weight-medium, 500));
   --pd-duration:  var(--duration-fast, 120ms);
   --pd-ease:      var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
   --pd-disabled-opacity: var(--disabled-opacity, 0.55);
@@ -83,7 +83,7 @@ puredashboard-button.puredashboard-button--block { display: flex; width: 100%; }
   color: var(--pd-accent-ink);
   background: var(--pd-accent);
   border-color: var(--pd-accent);
-  font-weight: var(--weight-semibold, 600);
+  font-weight: var(--button-weight, var(--weight-semibold, 600));
 }
 .puredashboard-button__el--primary:hover { background: var(--pd-accent-hover); border-color: var(--pd-accent-hover); }
 .puredashboard-button__el--primary:active { background: var(--pd-accent-active); }

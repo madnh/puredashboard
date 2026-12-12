@@ -90,6 +90,7 @@ Each falls back to what the component did before, so set only what the style nee
 | `--control-border-bottom` | `--control-border` | a stronger bottom edge on text fields (Fluent) |
 | `--control-shadow` | none | text fields + default/primary buttons |
 | `--button-bg` | `--panel-2` | default button fill |
+| `--button-weight` | 500 (primary: 600) | text weight of every button (Bootstrap: 400) |
 | `--heading-weight` | 600 (h1–h3: bold) | card, dialog, list, alert, result, popconfirm titles |
 | `--heading-tracking` | -0.01em | h1–h3 |
 | `--overline-transform` | uppercase (table heads), none (nav, menu labels) | small section labels |

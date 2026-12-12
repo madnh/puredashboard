@@ -45,6 +45,7 @@
   --shadow-3: 0 16px 48px light-dark(rgba(0, 0, 0, 0.175), rgba(0, 0, 0, 0.55));
   --shadow-overlay: var(--shadow-2);
   --button-bg: var(--panel);
+  --button-weight: 400;
 
   --font-size-xs: 12px;
   --font-size-sm: 14px;

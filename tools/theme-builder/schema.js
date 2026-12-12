@@ -60,6 +60,7 @@ export const GROUPS = [
     c("--control-border-bottom", "Stronger bottom edge of fields", { fallback: "var(--control-border, var(--border))" }),
     t("--control-shadow", "Shadow of fields and buttons", { fallback: "none" }),
     c("--button-bg", "Default button fill", { fallback: "var(--panel-2)" }),
+    s("--button-weight", "Text weight of every button", ["400", "500", "600", "700"], { fallback: "500 (primary 600)" }),
   ] },
   { title: "Type", tokens: [
     t("--sans", "UI font stack — fonts the reader already has"),
