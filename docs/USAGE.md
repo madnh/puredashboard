@@ -260,8 +260,7 @@ look polished):
 <link rel="stylesheet" href="LIB/theme/shell.css">    <!-- header + page/card frame -->
 ```
 
-The theme is **dark by default**, switches to **light** automatically via
-`prefers-color-scheme`, and can be **forced** regardless of the OS:
+The theme **follows the OS** (light or dark) and can be **forced** regardless of it:
 
 ```html
 <html data-theme="light"> … </html>   <!-- or data-theme="dark" -->
@@ -282,6 +281,17 @@ directly, so you can override from your own stylesheet. Three levels, easiest fi
 ```css
 :root { --accent: #e11d48; --panel-2: #f3f4f6; --border: #d1d5db; }
 ```
+
+A value applies in both modes. For a colour that must differ between light and dark,
+write both in one declaration with `light-dark(<light>, <dark>)` — the mode comes from
+`color-scheme`, which `tokens.css` sets from `data-theme` or the OS, so no media query and
+no second `[data-theme]` block is needed:
+
+```css
+:root { --accent: light-dark(#be123c, #fb7185); --panel: light-dark(#fff, #18181b); }
+```
+
+`light-dark()` needs a 2024 browser (Chrome/Edge 123, Safari 17.5, Firefox 120).
 
 **2. Override one component's `--pd-*` tokens** to retheme just it, leaving the rest:
 

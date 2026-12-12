@@ -48,8 +48,10 @@ document.body.append(t);
 ```
 - Link only the `*.css` you use, or `components.css` for all. Components also work
   with **no theme** (neutral system colours).
-- Theme = CSS custom properties. Dark by default; light via `prefers-color-scheme`,
-  or force with `<html data-theme="light">`. Override any `--*` token to retheme.
+- Theme = CSS custom properties. Light/dark follows the OS; force with
+  `<html data-theme="light|dark">`. Override any `--*` token to retheme; a colour that
+  differs per mode is ONE declaration, `--panel: light-dark(<light>, <dark>)` — never a
+  `prefers-color-scheme` block or a second `[data-theme]` block.
 - Compact density: put `data-density="compact"` on any container.
 - Desktop apps (Tauri/Wails/Electron): opt into the macOS-native look with
   `<link rel="stylesheet" href="LIB/theme/native.css">` + `<html data-skin="macos">`

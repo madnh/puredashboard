@@ -6,10 +6,21 @@
  * this file already makes the components look polished and cohesive instead of
  * falling back to bare system colours.
  *
- * Zero-dependency, no build, CSP-safe — plain CSS custom properties. Dark by
- * default; light is applied automatically via prefers-color-scheme. Force a mode
- * regardless of the OS with `<html data-theme="light">` / `data-theme="dark">`.
- * Override any token from your own stylesheet to retheme everything at once.
+ * Zero-dependency, no build, CSP-safe — plain CSS custom properties. Light or dark
+ * follows the OS (prefers-color-scheme); force a mode regardless of the OS with
+ * `<html data-theme="light">` / `data-theme="dark">`. Override any token from your own
+ * stylesheet to retheme everything at once.
+ *
+ * ── Light and dark: ONE declaration per token ──────────────────────────────
+ * The mode is `color-scheme` (set below from data-theme, else the OS), and every colour
+ * that differs between modes is written once as `light-dark(<light>, <dark>)`. A theme
+ * does the same — no media query, no second block for [data-theme]:
+ *
+ *   :root { --accent: light-dark(#0969da, #4493f8); --radius: 6px; }
+ *
+ * light-dark() is resolved where the token is USED, against that element's color-scheme
+ * (inherited from <html>), so a subtree with its own `color-scheme: light` reads the light
+ * values. Needs a 2024 browser: Chrome/Edge 123, Safari 17.5, Firefox 120.
  *
  * ── Three token tiers ──────────────────────────────────────────────────────
  *   1. PRIMITIVE  (--pd-ref-*)  raw, mode-independent palette values. The only
@@ -43,31 +54,39 @@
   --pd-ref-purple-500: #a98bff;
 }
 
-/* ═══ Tier 2 — SEMANTIC (dark = default) ═══════════════════════════════════ */
-:root, :root[data-theme="dark"] {
-  color-scheme: light dark;
+/* ═══ Mode ═════════════════════════════════════════════════════════════════ */
+:root { color-scheme: light dark; }                 /* follow the OS … */
+:root[data-theme="dark"]  { color-scheme: dark; }   /* … or force one. Forced dark must say so: */
+:root[data-theme="light"] { color-scheme: light; }  /* `light dark` would draw native controls
+                                                       and scrollbars in the OS mode. */
 
-  /* surfaces (per-mode) */
-  --bg: #0f1115;
-  --panel: #171a21;
-  --panel-2: #1d212b;
-  --panel-3: #232834;
-  --border: #2a2f3a;
-  --border-2: #353b48;
+/* ═══ Tier 2 — SEMANTIC ════════════════════════════════════════════════════ */
+/* Plain :root (0,1,0) on purpose: a skin or theme scoped [data-skin="…"] loaded after this
+ * file wins on order, also under data-theme (a :root[data-theme] block here used to outrank
+ * it, so <html data-theme="dark" data-skin="macos"> lost the skin's radii and sizes). */
+:root {
+  /* surfaces (per-mode: light-dark(<light>, <dark>)) */
+  --bg:      light-dark(#f4f6fa, #0f1115);
+  --panel:   light-dark(#ffffff, #171a21);
+  --panel-2: light-dark(#f7f9fc, #1d212b);
+  --panel-3: light-dark(#eef1f6, #232834);
+  --border:  light-dark(#e1e5ec, #2a2f3a);
+  --border-2: light-dark(#d2d8e2, #353b48);
 
   /* text (per-mode) */
-  --text: #e6e9ef;
-  --muted: #99a0ad;
-  --faint: #6b7280;
+  --text:  light-dark(#1a1f2b, #e6e9ef);
+  --muted: light-dark(#5b6472, #99a0ad);
+  --faint: light-dark(#8b93a1, #6b7280);
 
-  /* accent + status (mode-neutral → primitives) */
-  --accent: var(--pd-ref-accent-500);
-  --accent-hover: var(--pd-ref-accent-400);
-  --accent-active: var(--pd-ref-accent-600);
-  --accent-ink: #07101f;     /* readable text on an --accent fill */
+  /* accent + status. Light uses a darker accent / red: on light surfaces the dark-mode
+   * #4f9cf9 gave white text 2.82:1 and #f85149 text 3.35:1. */
+  --accent:        light-dark(#2563eb, var(--pd-ref-accent-500));
+  --accent-hover:  light-dark(#1d4ed8, var(--pd-ref-accent-400));
+  --accent-active: light-dark(#1e40af, var(--pd-ref-accent-600));
+  --accent-ink:    light-dark(#ffffff, #07101f);     /* readable text on an --accent fill */
   --green: var(--pd-ref-green-500);
   --amber: var(--pd-ref-amber-500);
-  --red: var(--pd-ref-red-500);
+  --red:   light-dark(#dc2626, var(--pd-ref-red-500));
   --teal: var(--pd-ref-teal-500);
   --purple: var(--pd-ref-purple-500);
   --danger: var(--red);
@@ -137,10 +156,10 @@
   --control-pad-x: var(--sp-3);
   --disabled-opacity: 0.55;
 
-  /* elevation (dark needs deeper shadow to read on dark surfaces) */
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.5);
-  --shadow-3: 0 12px 32px rgba(0, 0, 0, 0.6);
+  /* elevation: softer on light surfaces, deeper on dark ones to read at all */
+  --shadow-1: 0 1px 2px   light-dark(rgba(16, 24, 40, 0.08), rgba(0, 0, 0, 0.4));
+  --shadow-2: 0 4px 12px  light-dark(rgba(16, 24, 40, 0.12), rgba(0, 0, 0, 0.5));
+  --shadow-3: 0 12px 32px light-dark(rgba(16, 24, 40, 0.16), rgba(0, 0, 0, 0.6));
   --shadow-overlay: var(--shadow-3);
 
   /* z-index scale — for the fixed/high-z FALLBACKS only; dialog/menu/toast use
@@ -159,59 +178,6 @@
   --duration-slow: 320ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
-}
-
-/* light palette — auto when the OS prefers light (and no explicit override) … */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    --bg: #f4f6fa;
-    --panel: #ffffff;
-    --panel-2: #f7f9fc;
-    --panel-3: #eef1f6;
-    --border: #e1e5ec;
-    --border-2: #d2d8e2;
-    --text: #1a1f2b;
-    --muted: #5b6472;
-    --faint: #8b93a1;
-    --accent-ink: #ffffff;
-    /* darker accent / red on light surfaces: the dark-mode #4f9cf9 gave white text 2.82:1 and #f85149 text 3.35:1 */
-    --accent: #2563eb;
-    --accent-hover: #1d4ed8;
-    --accent-active: #1e40af;
-    --red: #dc2626;
-
-    /* softer shadows on light surfaces */
-    --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.08);
-    --shadow-2: 0 4px 12px rgba(16, 24, 40, 0.12);
-    --shadow-3: 0 12px 32px rgba(16, 24, 40, 0.16);
-  }
-}
-/* Forced dark must say so: `light dark` lets the UA pick the OS preference, so on a light
- * OS every native control and scrollbar of a data-theme="dark" page was drawn light (a
- * white scrollbar gutter on dark panels). */
-:root[data-theme="dark"] { color-scheme: dark; }
-
-/* … or forced, regardless of OS, via <html data-theme="light"> */
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f4f6fa;
-  --panel: #ffffff;
-  --panel-2: #f7f9fc;
-  --panel-3: #eef1f6;
-  --border: #e1e5ec;
-  --border-2: #d2d8e2;
-  --text: #1a1f2b;
-  --muted: #5b6472;
-  --faint: #8b93a1;
-  --accent-ink: #ffffff;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-active: #1e40af;
-  --red: #dc2626;
-
-  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.08);
-  --shadow-2: 0 4px 12px rgba(16, 24, 40, 0.12);
-  --shadow-3: 0 12px 32px rgba(16, 24, 40, 0.16);
 }
 
 /* Compact density — opt in on any subtree with [data-density="compact"]. */

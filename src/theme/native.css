@@ -29,10 +29,10 @@
   --control-pad-x: 10px;
   --font-size-md: 13px;
 
-  /* macOS system accent (dark). Light overridden below. */
-  --accent: #0a84ff;
-  --accent-hover: #369bff;
-  --accent-active: #0060df;
+  /* macOS system accent: light-dark(<light>, <dark>), like every per-mode token */
+  --accent:        light-dark(#007aff, #0a84ff);
+  --accent-hover:  light-dark(#3395ff, #369bff);
+  --accent-active: light-dark(#0062cc, #0060df);
   --accent-ink: #ffffff;
   --ring-width: 3.5px;
   --focus-color: color-mix(in srgb, var(--accent) 35%, transparent);
@@ -41,11 +41,6 @@
   --pd-vibrancy: color-mix(in srgb, var(--panel) 68%, transparent);
   --pd-vibrancy-blur: saturate(180%) blur(20px);
 }
-/* macOS light accent */
-@media (prefers-color-scheme: light) {
-  [data-skin="macos"]:not([data-theme="dark"]) { --accent: #007aff; --accent-hover: #3395ff; --accent-active: #0062cc; }
-}
-[data-skin="macos"][data-theme="light"] { --accent: #007aff; --accent-hover: #3395ff; --accent-active: #0062cc; }
 
 /* ── vibrancy: title bar + sidebar are translucent + blurred ──────────────── */
 [data-skin="macos"] puredashboard-titlebar,

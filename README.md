@@ -261,9 +261,9 @@ Every component is **token-driven** — it reads your `--accent`, `--panel`, `--
    <link rel="stylesheet" href="LIB/theme/tokens.css">
    ```
 
-   Dark by default, light via `prefers-color-scheme`. Force a mode regardless of the OS
-   with `<html data-theme="light">` / `data-theme="dark">`. Override any token from your
-   own CSS to retheme everything at once. Full details in
+   Light or dark follows the OS; force a mode with `<html data-theme="light">` /
+   `data-theme="dark">`. Override any token from your own CSS to retheme everything at
+   once — per-mode colours as `light-dark(<light>, <dark>)`. Full details in
    [USAGE.md → Theming](docs/USAGE.md#theming).
 
 ---

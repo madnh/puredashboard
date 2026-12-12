@@ -15,7 +15,25 @@ the API may still change between minor versions.
   ring by setting the colour and/or `--ring-width`; the few rings drawn as an inset outline
   (menu items, menubar) use the same colour. Same resolved value as before.
 
+### Changed
+- **Light and dark are one declaration per token: `light-dark(<light>, <dark>)`**
+  (`theme/tokens.css`, `theme/native.css`). The mode is `color-scheme` — the OS, or
+  `data-theme` when set — and the second and third blocks of light values
+  (`@media (prefers-color-scheme: light)` and `:root[data-theme="light"]`) are gone. A theme
+  now writes `--panel: light-dark(#fff, #171a21)` once instead of three blocks that must agree.
+  Every token resolves to the same value as before in all 12 cases measured in Chrome (OS
+  light/dark × no / light / dark `data-theme` × with / without the macOS skin), except the
+  fix below. **Minimum browser: Chrome/Edge 123, Safari 17.5, Firefox 120** (2024).
+- **A token you override on `:root` now applies in both modes.** Before, the light block
+  (`:root:not([data-theme])` in a media query, specificity 0,2,0) beat an app's `:root`
+  override, so `:root { --accent: red }` changed only dark mode. Use `light-dark()` for a
+  per-mode value.
+
 ### Fixed
+- **`<html data-theme="dark" data-skin="macos">` lost the macOS skin's radii, control sizes,
+  accent and focus ring.** The dark block was `:root[data-theme="dark"]` (0,2,0) and outranked
+  the skin's `[data-skin="macos"]` (0,1,0). The tokens now sit on plain `:root`; measured, a
+  forced-dark macOS page now resolves exactly like an OS-dark one.
 - **Menu items, menubar triggers and toggles lost their focus ring whenever the theme was
   loaded** (`menu.css`, `menubar.css`, `toggle.css`). They set `outline: var(--focus-ring, …)`,
   but `--focus-ring` is a box-shadow value, so with `tokens.css` the outline was invalid and
