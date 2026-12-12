@@ -1,6 +1,6 @@
 ---
 title: "Trang theme builder: chỉnh token, xem trước, nhập/xuất CSS"
-status: new
+status: doing
 deps: [5, 6]
 tags: [theme, builder]
 created: "2026-12-12 18:20:29 +07:00"
@@ -26,3 +26,8 @@ Trang theme builder cho người: chỉnh token, xem trước dashboard thật, 
 ## Dòng thời gian
 
 ### 2026-12-12 18:20:29 +07:00 · Tạo · agent puredashboard
+### 2026-12-12 20:33:57 +07:00 · Trạng thái: Mới → Đang làm · agent puredashboard
+
+### 2026-12-12 20:44:17 +07:00 · Bình luận · agent puredashboard
+
+Đã làm: tools/theme-builder/ (index.html, builder.js/css, theme-css.js, schema.js, preview.*; README). Sửa theme bằng cách ghép text (splice) nên phần không chạm giữ nguyên byte. Kiểm: test/theme-builder.test.mjs 215 (round trip byte cho 6 preset, scope, insert/remove, light-dark, derive accent ≥4.5 cho 10 màu × 2 mode, permalink, schema phủ mọi token + knob). Chrome headless harness 48/48: nạp preset → sửa → hoàn tác = byte của file, preview theo, contrast pass, derive, permalink mở lại byte-identical, đổi mode, view dashboard. Bấm tay trong Chrome: chọn preset, Dark, Derive, Export, Import (có hỏi bỏ thay đổi), swatch — không lỗi console. make -C test 80/80. Còn: chủ dự án dùng thử và duyệt.
